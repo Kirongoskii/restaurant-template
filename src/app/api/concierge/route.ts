@@ -15,7 +15,7 @@ export interface ConciergeAction {
 }
 
 function extractPartySize(q: string): number | undefined {
-  const m = q.match(/(?:for|of|party of|table for|guests?|people)s*(d{1,2})/i) || q.match(/(d{1,2})s*(?:guests?|people|pax)/i);
+  const m = q.match(/(?:for|of|party of|table for|guests?|people)\s*(\d{1,2})/i) || q.match(/(\d{1,2})\s*(?:guests?|people|pax)/i);
   if (m) {
     const n = Number(m[1]);
     if (n >= 1 && n <= 45) return n;
