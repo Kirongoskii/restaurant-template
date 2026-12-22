@@ -19,6 +19,7 @@ import {
   Flame,
   Coffee,
   Utensils,
+  Sparkles,
 } from "lucide-react";
 import {
   BRAND,
@@ -95,6 +96,8 @@ export default function KaruraExperience() {
   const [dietaryFilter, setDietaryFilter] = useState<DietaryTag | "All">("All");
   const [bag, setBag] = useState<OrderItemPayload[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
+  const [conciergeOpen, setConciergeOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Reservation state (synced live with 3D maquette)
   const [selectedZone, setSelectedZone] = useState<SeatingZone>("Garden Terrace");
@@ -165,17 +168,33 @@ export default function KaruraExperience() {
 
   const getItemQty = (id: string) => bag.find((p) => p.id === id)?.qty ?? 0;
 
+  const flashToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(null), 2600);
+  };
+
   const handleConciergeAction = (action: ConciergeAction) => {
     if (action.type === "prefill_reservation") {
       if (action.zone) setSelectedZone(action.zone);
       if (action.partySize) setPartySize(action.partySize);
       if (action.timeSlot) setResTime(action.timeSlot);
+      if (action.occasion) setOccasion(action.occasion);
+      flashToast("Pre-filled " + (action.zone || "table") + " on the reservation desk");
       document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
     } else if (action.type === "open_menu") {
       if (action.category && MENU_CATEGORIES.includes(action.category as MenuCategory)) {
         setActiveCategory(action.category as MenuCategory);
       }
+      if (action.dietary) {
+        setDietaryFilter(action.dietary);
+      }
       document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+    } else if (action.type === "add_to_bag" && action.menuItemId) {
+      const found = MENU_ITEMS.find((m) => m.id === action.menuItemId);
+      if (found) {
+        addToBag(found);
+        flashToast("Added " + found.name + " to takeaway bag");
+      }
     } else if (action.type === "open_private_dining") {
       document.getElementById("private-dining")?.scrollIntoView({ behavior: "smooth" });
     }
@@ -297,17 +316,26 @@ export default function KaruraExperience() {
               Menu &amp; Order
             </a>
             <a href="#reserve" className="hover:text-[#A34828] transition-colors">
-              3D Reserve
+              The Rooms
             </a>
             <a href="#private-dining" className="hover:text-[#A34828] transition-colors">
               Private Dining
             </a>
             <Link href="/admin" className="hover:text-[#A34828] transition-colors">
-              Kitchen Ops
+              Ops Desk
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setConciergeOpen(true)}
+              aria-label="Open Maître D' AI Concierge"
+              className="flex items-center gap-1.5 border border-hairline bg-[#FAF7F2] px-2.5 sm:px-3 py-2 text-xs font-medium tracking-[0.1em] uppercase text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#A34828]" />
+              <span className="hidden sm:inline">Maître D&apos;</span>
+            </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
@@ -371,23 +399,23 @@ export default function KaruraExperience() {
 
             <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[#57534E]">
               Seasonal Kenyan produce cooked over acacia embers in a sunlit Karen garden room.
-              Reserve your exact seating zone on our 3D floorplan or order straight from the pass.
+              Choose your room—garden terrace, open hearth, or private cellar—or order straight from the pass.
             </p>
 
-            {/* Primary CTAs */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            {/* Primary CTAs — matched widths on mobile */}
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href="#reserve"
-                className="inline-flex items-center gap-2 bg-[#1C1917] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#1C1917] px-4 sm:px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors"
               >
-                <span>Reserve a Table</span>
+                <span>Reserve</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
               <a
                 href="#menu"
-                className="inline-flex items-center gap-2 border border-[#1C1917] bg-transparent px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#1C1917] hover:bg-[#F1EAE0] transition-colors"
+                className="inline-flex items-center justify-center gap-2 border border-[#1C1917] bg-transparent px-4 sm:px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#1C1917] hover:bg-[#F1EAE0] transition-colors"
               >
-                <span>Order Takeaway</span>
+                <span>Takeaway</span>
               </a>
             </div>
 
@@ -411,7 +439,7 @@ export default function KaruraExperience() {
                 alt="Sunlit cedar garden dining room at Karura Table in Karen, Nairobi"
                 className="aspect-[16/10] w-full object-cover"
               />
-              <div className="flex items-center justify-between border-t border-hairline bg-[#FAF7F2] px-4 py-2.5 text-[11px] text-[#57534E]">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between border-t border-hairline bg-[#FAF7F2] px-4 py-2.5 text-[11px] text-[#57534E]">
                 <span className="font-serif italic text-sm text-[#1C1917]">
                   The Garden Dining Room, Karen
                 </span>
@@ -435,6 +463,43 @@ export default function KaruraExperience() {
           ))}
         </div>
       </div>
+
+      {/* Editorial Provenance & Hearth Philosophy */}
+      <section className="border-b border-hairline bg-[#FAF7F2] py-12 sm:py-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A34828]">
+              Kitchen Philosophy · Karen Road
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-[2.15rem] leading-[1.12] text-[#1C1917]">
+              Cooked slowly over dry acacia, poured fresh from{" "}
+              <em className="italic text-[#3F523B]">highland harvests</em>.
+            </h2>
+          </div>
+          <div className="md:col-span-7 md:border-l md:border-hairline md:pl-8">
+            <p className="text-sm leading-relaxed text-[#57534E]">
+              Every morning at 6:30 AM we light the brick hearth with seasoned Rift Valley acacia
+              and pull our first washed Nyeri AA espresso. By noon, line-caught Lamu octopus,
+              Naivasha tilapia, and heirloom Karen greens hit the pass—served unhurriedly beneath
+              indigenous ferns.
+            </p>
+            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-hairline pt-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Rift Valley</p>
+                <p className="mt-1 font-serif text-base text-[#1C1917]">Pasture Beef &amp; Lamb</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Lamu Coast</p>
+                <p className="mt-1 font-serif text-base text-[#1C1917]">Day-Boat Catch</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Nyeri 1,850m</p>
+                <p className="mt-1 font-serif text-base text-[#1C1917]">Weekly AA Roasts</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Editorial Signature Triptych */}
       <section className="border-b border-hairline py-14 sm:py-16">
@@ -1203,16 +1268,30 @@ export default function KaruraExperience() {
         </div>
       )}
 
+      {/* Subtle Action Toast */}
+      {toastMsg && (
+        <div className={"fixed left-1/2 -translate-x-1/2 z-50 border border-[#FAF7F2]/20 bg-[#1C1917] px-4 py-2.5 font-mono text-xs text-[#FAF7F2] shadow-xl " + (bagCount > 0 ? "bottom-18" : "bottom-5")}>
+          {toastMsg}
+        </div>
+      )}
+
       {/* Drawers */}
       <OrderBagDrawer
         open={bagOpen}
         onClose={() => setBagOpen(false)}
         items={bag}
         onUpdateQty={updateBagQty}
+        onQuickAdd={(item) => addToBag(item)}
         onClearBag={() => setBag([])}
       />
 
-      <AiConcierge onAction={handleConciergeAction} hasStickyBar={bagCount > 0} />
+      <AiConcierge
+        open={conciergeOpen}
+        onOpenChange={setConciergeOpen}
+        onAction={handleConciergeAction}
+        hasStickyBar={bagCount > 0}
+        showFloatingTrigger={false}
+      />
     </div>
   );
 }
