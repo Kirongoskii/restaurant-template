@@ -1,0 +1,49 @@
+{
+  "name": "Restaurant — Reservation & Order Intake",
+  "nodes": [
+    {
+      "id": "webhook-trigger",
+      "name": "Karura Table Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "karura-table-intake",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "format-summary",
+      "name": "Format Kitchen & WhatsApp Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nreturn [{ json: { event: body.event, code: body.code, kitchenSummary: body.summary, whatsappMessage: body.whatsappText, receivedAt: new Date().toISOString() } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Karura Table Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Kitchen & WhatsApp Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

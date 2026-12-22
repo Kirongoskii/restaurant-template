@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FAF7F2;
+  --travertine: #F1EAE0;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --terracotta: #A34828;
+  --terracotta-dark: #86381D;
+  --olive: #3F523B;
+  --hairline: rgba(28, 25, 23, 0.12);
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial animations — intentionally active regardless of OS reduced-motion setting */
+@keyframes fadeUpEditorial {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulseEmber {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.animate-editorial {
+  animation: fadeUpEditorial 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ember {
+  animation: pulseEmber 3.2s ease-in-out infinite;
+}
+
+/* Refined thin hairline helpers */
+.border-hairline {
+  border-color: var(--hairline);
+}
