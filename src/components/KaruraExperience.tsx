@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -36,11 +36,12 @@ import type { OrderItemPayload, SeatingZone } from "@/lib/supabase";
 import type { ConciergeAction } from "@/app/api/concierge/route";
 import OrderBagDrawer from "@/components/OrderBagDrawer";
 import AiConcierge from "@/components/AiConcierge";
+import EditorialReveal from "@/components/EditorialReveal";
 
 const DiningRoom3D = dynamic(() => import("@/components/DiningRoom3D"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[420px] items-center justify-center border border-hairline bg-[#F4EEE5] font-mono text-xs uppercase tracking-[0.18em] text-[#57534E]">
+    <div className="flex h-[480px] items-center justify-center border border-[#F6F0E6]/15 bg-[#121613] font-mono text-xs uppercase tracking-[0.2em] text-[#F6F0E6]/60">
       Loading 3D Architectural Maquette…
     </div>
   ),
@@ -90,6 +91,7 @@ function downloadIcsFile(params: {
 
 export default function KaruraExperience() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   // Menu & Cart state
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("All");
@@ -99,7 +101,7 @@ export default function KaruraExperience() {
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  // Reservation state (synced live with 3D maquette)
+  // Reservation state (synced live with Hero Strip & 3D maquette)
   const [selectedZone, setSelectedZone] = useState<SeatingZone>("Garden Terrace");
   const [resDate, setResDate] = useState(getDefaultDate);
   const [resTime, setResTime] = useState("19:30");
@@ -131,6 +133,13 @@ export default function KaruraExperience() {
   const [privSubmitting, setPrivSubmitting] = useState(false);
   const [privReceipt, setPrivReceipt] = useState<{ code: string; whatsappText: string } | null>(null);
   const [privError, setPrivError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const filteredMenu = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
@@ -171,6 +180,12 @@ export default function KaruraExperience() {
   const flashToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 2600);
+  };
+
+  const handleHeroReserve = (e: React.FormEvent) => {
+    e.preventDefault();
+    flashToast(`Table for ${partySize} on ${resDate} at ${resTime} ready below`);
+    document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleConciergeAction = (action: ConciergeAction) => {
@@ -289,39 +304,53 @@ export default function KaruraExperience() {
   };
 
   const marqueeItems = [
+    "Tonight Over Acacia Embers · 12-Hour Short Rib",
+    "Karen Morning Harvest · Organic Kitchen Garden",
+    "Weekly Roasted Nyeri AA Pour-Over",
+    "Lamu Day-Boat Octopus & Tiger Prawns",
     "Karen & Lang'ata Delivery · 30–45 min",
     "Westlands & Kilimani · 45–60 min",
-    "Acacia Wood-Fire Hearth",
-    "Weekly Small-Batch Nyeri AA Coffee",
-    "Lamu Day-Boat Seafood",
     "Private Chef's Table · 8–14 Guests",
   ];
 
+  const heroDish = featuredDishes[0];
+  const secondaryDishes = featuredDishes.slice(1, 3);
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
-      {/* Top Editorial Navbar */}
-      <header className="sticky top-0 z-40 border-b border-hairline bg-[#FAF7F2]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      {/* Transparent-to-Frosted Espresso Sticky Navigation */}
+      <header
+        className={[
+          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          scrolled || mobileNavOpen
+            ? "border-b border-[#F6F0E6]/12 bg-[#14110F]/94 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)]"
+            : "border-b border-[#F6F0E6]/10 bg-gradient-to-b from-[#14110F]/80 via-[#14110F]/35 to-transparent",
+        ].join(" ")}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           <a href="#" className="flex flex-col">
-            <span className="font-serif text-2xl font-medium tracking-tight text-[#1C1917] leading-none">
+            <span className="font-serif text-2xl font-medium tracking-tight text-[#F6F0E6] leading-none">
               Karura Table
             </span>
-            <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#57534E]">
+            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.24em] text-[#C9A16B]">
               Karen · Nairobi
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 text-xs font-medium uppercase tracking-[0.16em] text-[#57534E] md:flex">
-            <a href="#menu" className="hover:text-[#A34828] transition-colors">
+          <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F6F0E6]/80 md:flex">
+            <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
+              The Hearth
+            </a>
+            <a href="#menu" className="hover:text-[#D4724E] transition-colors">
               Menu &amp; Order
             </a>
-            <a href="#reserve" className="hover:text-[#A34828] transition-colors">
-              The Rooms
+            <a href="#reserve" className="hover:text-[#D4724E] transition-colors">
+              3D Rooms
             </a>
-            <a href="#private-dining" className="hover:text-[#A34828] transition-colors">
+            <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">
               Private Dining
             </a>
-            <Link href="/admin" className="hover:text-[#A34828] transition-colors">
+            <Link href="/admin" className="hover:text-[#D4724E] transition-colors">
               Ops Desk
             </Link>
           </nav>
@@ -331,24 +360,24 @@ export default function KaruraExperience() {
               type="button"
               onClick={() => setConciergeOpen(true)}
               aria-label="Open Maître D' AI Concierge"
-              className="flex items-center gap-1.5 border border-hairline bg-[#FAF7F2] px-2.5 sm:px-3 py-2 text-xs font-medium tracking-[0.1em] uppercase text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 border border-[#F6F0E6]/22 bg-[#14110F]/55 px-2.5 sm:px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#F6F0E6] backdrop-blur-xs hover:border-[#D4724E] hover:text-[#E8C59B] transition-colors cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#A34828]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#D4724E]" />
               <span className="hidden sm:inline">Maître D&apos;</span>
             </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
               aria-label="Open takeaway bag"
-              className="relative flex items-center gap-2 border border-hairline bg-[#F1EAE0] px-3 py-2 text-xs font-medium tracking-[0.1em] uppercase text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer"
+              className="relative flex items-center gap-1.5 border border-[#F6F0E6]/22 bg-[#14110F]/55 px-2.5 sm:px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#F6F0E6] backdrop-blur-xs hover:border-[#D4724E] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="h-3.5 w-3.5 text-[#A34828]" />
+              <ShoppingBag className="h-3.5 w-3.5 text-[#C9A16B]" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="font-mono text-[11px] text-[#A34828]">({bagCount})</span>
+              <span className="font-mono text-[11px] text-[#E8C59B]">({bagCount})</span>
             </button>
             <a
               href="#reserve"
-              className="hidden bg-[#1C1917] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors sm:inline-block"
+              className="hidden bg-[#D4724E] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460] transition-colors sm:inline-block"
             >
               Reserve
             </a>
@@ -356,7 +385,7 @@ export default function KaruraExperience() {
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center border border-hairline md:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center border border-[#F6F0E6]/25 text-[#F6F0E6] md:hidden cursor-pointer"
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
             </button>
@@ -364,220 +393,241 @@ export default function KaruraExperience() {
         </div>
 
         {mobileNavOpen && (
-          <div className="border-t border-hairline bg-[#FAF7F2] px-4 py-4 md:hidden">
-            <div className="flex flex-col gap-3 text-xs font-medium uppercase tracking-[0.16em]">
-              <a href="#menu" onClick={() => setMobileNavOpen(false)} className="py-1.5">
-                Menu &amp; Takeaway
+          <div className="border-t border-[#F6F0E6]/12 bg-[#14110F] px-5 py-5 md:hidden">
+            <div className="flex flex-col gap-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#F6F0E6]/85">
+              <a href="#hearth" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
+                The Hearth
               </a>
-              <a href="#reserve" onClick={() => setMobileNavOpen(false)} className="py-1.5">
-                3D Table Reservations
+              <a href="#menu" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
+                Menu &amp; Order
               </a>
-              <a href="#private-dining" onClick={() => setMobileNavOpen(false)} className="py-1.5">
+              <a href="#reserve" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
+                3D Dining Rooms &amp; Reserve
+              </a>
+              <a href="#private-dining" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
                 Private Dining
               </a>
-              <Link href="/admin" onClick={() => setMobileNavOpen(false)} className="py-1.5 text-[#A34828]">
-                Live Kitchen Ops (/admin)
+              <Link href="/admin" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
+                Kitchen &amp; Ops Desk
               </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  setConciergeOpen(true);
+                }}
+                className="flex items-center gap-2 pt-2 text-left text-[#D4724E]"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Ask Maître D&apos; Concierge
+              </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* Editorial Hero — crafted to frame crisply above the fold on 1024x540 & 390x844 */}
-      <section className="border-b border-hairline">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 py-7 sm:px-6 md:grid-cols-12 md:gap-8 md:py-10">
-          <div className="animate-editorial md:col-span-6 lg:col-span-5">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#3F523B]">
-              <span className="h-2 w-2 rounded-full bg-[#3F523B] animate-ember" />
-              <span>Open Daily · Karen Road, Nairobi</span>
+      {/* CHAPTER 00: FULL-BLEED CINEMATIC HERO */}
+      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#14110F] text-[#F6F0E6]">
+        {/* Full-bleed background photograph with slow Ken Burns drift */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src="/images/hero-dining.webp"
+            alt="Karura Table sunlit cedar wood dining room opening onto indigenous Karen garden"
+            className="h-full w-full object-cover object-center animate-hero-kenburns"
+          />
+          {/* Rich editorial vignette & scrim */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/28 to-[#14110F]/92" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14110F]/78 via-[#14110F]/24 to-transparent" />
+        </div>
+
+        {/* Hero Main Editorial Copy */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-24 pb-6 sm:px-6 sm:pt-28 lg:px-8 lg:pb-8">
+          <div className="grid items-end gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8 animate-editorial">
+              <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-[#E8C59B]">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#D4724E] animate-ember" />
+                <span>Open Daily · Karen Road, Nairobi</span>
+                <span className="hidden sm:inline text-[#F6F0E6]/35">|</span>
+                <span className="hidden sm:inline text-[#F6F0E6]/70">08:00 – 22:30 EAT</span>
+              </div>
+
+              <h1 className="font-serif text-[clamp(2.65rem,6vw,5.65rem)] font-normal leading-[0.94] tracking-[-0.02em] text-[#F6F0E6] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+                Acacia Fire,{" "}
+                <em className="italic font-normal text-[#E8A87C]">Garden Table</em>{" "}
+                &amp; Nyeri Coffee.
+              </h1>
             </div>
 
-            <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.05] tracking-tight text-[#1C1917] sm:text-5xl lg:text-[3.45rem]">
-              Wood-fire hearth,{" "}
-              <em className="italic text-[#A34828]">garden table</em> &amp; Nyeri coffee.
-            </h1>
+            <div className="lg:col-span-4 lg:pb-1.5 animate-editorial-delay-1">
+              <p className="max-w-sm text-sm leading-relaxed text-[#F6F0E6]/82 sm:text-[15px]">
+                Seasonal Kenyan produce cooked over live acacia embers in a sunlit Karen garden room.
+                Inspect our three rooms in 3D, reserve your table, or order straight from the pass.
+              </p>
+            </div>
+          </div>
 
-            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[#57534E]">
-              Seasonal Kenyan produce cooked over acacia embers in a sunlit Karen garden room.
-              Choose your room—garden terrace, open hearth, or private cellar—or order straight from the pass.
-            </p>
+          {/* Integrated Bottom Hero Booking Strip */}
+          <form
+            onSubmit={handleHeroReserve}
+            className="mt-6 animate-editorial-delay-2 border border-[#F6F0E6]/18 bg-[#14110F]/84 p-3 backdrop-blur-md shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] sm:p-3.5"
+          >
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto] lg:items-center">
+              <label className="flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
+                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
+                  <Users className="h-3 w-3" /> Party Size
+                </span>
+                <select
+                  aria-label="Hero party size"
+                  value={partySize}
+                  onChange={(e) => setPartySize(Number(e.target.value))}
+                  className="mt-1 bg-transparent text-xs font-medium text-[#F6F0E6] focus:outline-none sm:text-sm cursor-pointer"
+                >
+                  {[1, 2, 3, 4, 5, 6, 8, 10, 12, 14].map((n) => (
+                    <option key={n} value={n} className="bg-[#14110F] text-[#F6F0E6]">
+                      {n} {n === 1 ? "Guest" : "Guests"}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            {/* Primary CTAs — matched widths on mobile */}
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-              <a
-                href="#reserve"
-                className="inline-flex items-center justify-center gap-2 bg-[#1C1917] px-4 sm:px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors"
+              <label className="flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
+                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
+                  <Calendar className="h-3 w-3" /> Date
+                </span>
+                <input
+                  type="date"
+                  aria-label="Hero reservation date"
+                  value={resDate}
+                  onChange={(e) => setResDate(e.target.value)}
+                  className="mt-1 bg-transparent font-mono text-xs text-[#F6F0E6] focus:outline-none sm:text-sm [color-scheme:dark]"
+                />
+              </label>
+
+              <label className="col-span-2 flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 sm:col-span-1 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
+                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
+                  <Clock className="h-3 w-3" /> Service
+                </span>
+                <select
+                  aria-label="Hero service time"
+                  value={resTime}
+                  onChange={(e) => setResTime(e.target.value)}
+                  className="mt-1 bg-transparent font-mono text-xs text-[#F6F0E6] focus:outline-none sm:text-sm cursor-pointer"
+                >
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot} className="bg-[#14110F] text-[#F6F0E6]">
+                      {slot} · {Number(slot.split(":")[0]) < 15 ? "Lunch" : "Dinner"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <button
+                type="submit"
+                className="flex items-center justify-center gap-2 bg-[#D4724E] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
               >
-                <span>Reserve</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
+                Reserve Now <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2 border border-[#1C1917] bg-transparent px-4 sm:px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#1C1917] hover:bg-[#F1EAE0] transition-colors"
+                className="flex items-center justify-center gap-2 border border-[#F6F0E6]/28 bg-[#F6F0E6]/5 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F6F0E6] hover:border-[#C9A16B] hover:text-[#E8C59B] transition-colors"
               >
-                <span>Takeaway</span>
+                Order Takeaway
               </a>
             </div>
-
-            {/* Compact Service Hours Ledger */}
-            <div className="mt-6 grid grid-cols-3 gap-2 border-t border-hairline pt-4">
-              {BRAND.hours.map((h) => (
-                <div key={h.service}>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#A34828]">
-                    {h.service}
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs text-[#1C1917]">{h.time}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="animate-editorial md:col-span-6 lg:col-span-7">
-            <div className="relative overflow-hidden border border-hairline bg-[#F1EAE0]">
-              <img
-                src="/images/hero-dining.webp"
-                alt="Sunlit cedar garden dining room at Karura Table in Karen, Nairobi"
-                className="aspect-[16/10] w-full object-cover"
-              />
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between border-t border-hairline bg-[#FAF7F2] px-4 py-2.5 text-[11px] text-[#57534E]">
-                <span className="font-serif italic text-sm text-[#1C1917]">
-                  The Garden Dining Room, Karen
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3F523B]">
-                  Coffee · Lunch · Hearth Dinner
-                </span>
-              </div>
-            </div>
-          </div>
+          </form>
         </div>
       </section>
 
-      {/* Nairobi Route & Provenance Ticker */}
-      <div className="overflow-hidden border-b border-hairline bg-[#F1EAE0] py-2.5">
-        <div className="animate-marquee gap-10 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em] text-[#57534E]">
-          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center gap-10">
-              <span>{item}</span>
-              <span className="text-[#A34828]">·</span>
+      {/* ARCHITECTURAL TICKER BAND */}
+      <div className="overflow-hidden border-y border-[#F6F0E6]/12 bg-[#110E0C] py-3 text-[#F6F0E6]">
+        <div className="animate-marquee">
+          {[...marqueeItems, ...marqueeItems].map((text, idx) => (
+            <span
+              key={idx}
+              className="mx-6 inline-flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F6F0E6]/82"
+            >
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#D4724E]" />
+              {text}
             </span>
           ))}
         </div>
       </div>
 
-      {/* Editorial Provenance & Hearth Philosophy */}
-      <section className="border-b border-hairline bg-[#FAF7F2] py-12 sm:py-14">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-12 md:items-start">
-          <div className="md:col-span-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A34828]">
-              Kitchen Philosophy · Karen Road
-            </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-[2.15rem] leading-[1.12] text-[#1C1917]">
-              Cooked slowly over dry acacia, poured fresh from{" "}
-              <em className="italic text-[#3F523B]">highland harvests</em>.
-            </h2>
-          </div>
-          <div className="md:col-span-7 md:border-l md:border-hairline md:pl-8">
-            <p className="text-sm leading-relaxed text-[#57534E]">
-              Every morning at 6:30 AM we light the brick hearth with seasoned Rift Valley acacia
-              and pull our first washed Nyeri AA espresso. By noon, line-caught Lamu octopus,
-              Naivasha tilapia, and heirloom Karen greens hit the pass—served unhurriedly beneath
-              indigenous ferns.
-            </p>
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-hairline pt-4">
+      {/* CHAPTER 01: DARK WOOD-FIRE & SIGNATURE DISHES EDITORIAL SPREAD */}
+      <section
+        id="hearth"
+        className="relative bg-[#14110F] text-[#F6F0E6] ember-glow-bg py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <EditorialReveal>
+            <div className="flex flex-col justify-between gap-6 border-b border-[#F6F0E6]/12 pb-10 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Rift Valley</p>
-                <p className="mt-1 font-serif text-base text-[#1C1917]">Pasture Beef &amp; Lamb</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
+                  Chapter I · From the Acacia Hearth
+                </p>
+                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
+                  Cooked Over Live Embers,{" "}
+                  <em className="italic text-[#E8A87C]">Plated for the Season.</em>
+                </h2>
               </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Lamu Coast</p>
-                <p className="mt-1 font-serif text-base text-[#1C1917]">Day-Boat Catch</p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">Nyeri 1,850m</p>
-                <p className="mt-1 font-serif text-base text-[#1C1917]">Weekly AA Roasts</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Editorial Signature Triptych */}
-      <section className="border-b border-hairline py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A34828]">
-                01 / From the Hearth &amp; Roastery
+              <p className="max-w-md text-sm leading-relaxed text-[#F6F0E6]/70">
+                Every service begins at dawn: Rift Valley cuts slow-braised over seasoned acacia,
+                day-boat seafood from Lamu, and single-origin Nyeri AA roasted in small batches in Karen.
               </p>
-              <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl text-[#1C1917]">
-                Three kitchens under one cedar roof
-              </h2>
             </div>
-            <p className="max-w-sm text-sm text-[#57534E]">
-              Every plate starts with small-holder Rift Valley farms, Lamu day-boats, and weekly
-              high-altitude Nyeri AA roasts.
-            </p>
-          </div>
+          </EditorialReveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredDishes.map((dish, i) => {
-              const Icon = i === 0 ? Flame : i === 1 ? Utensils : Coffee;
-              const qty = getItemQty(dish.id);
-              return (
-                <article
-                  key={dish.id}
-                  className="group flex flex-col border border-hairline bg-[#FAF7F2] transition-colors hover:border-[#A34828]/50"
-                >
-                  <div className="overflow-hidden border-b border-hairline bg-[#F1EAE0]">
+          {/* Asymmetric Editorial Magazine Grid */}
+          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            {/* Dominant Feature Dish 01 */}
+            {heroDish && (
+              <EditorialReveal className="lg:col-span-7 flex">
+                <article className="group relative flex w-full flex-col justify-between border border-[#F6F0E6]/12 bg-[#1B1714] overflow-hidden">
+                  <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-[#0E0C0A]">
                     <img
-                      src={dish.image}
-                      alt={dish.name}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      src={heroDish.image}
+                      alt={heroDish.name}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#3F523B]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Icon className="h-3.5 w-3.5 text-[#A34828]" />
-                        {dish.category}
-                      </span>
-                      <span className="text-[#1C1917] font-medium">{formatKsh(dish.priceKsh)}</span>
-                    </div>
-                    <h3 className="mt-2.5 font-serif text-2xl leading-snug text-[#1C1917]">
-                      {dish.name}
-                    </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#57534E]">
-                      {dish.description}
-                    </p>
-                    <div className="mt-4 flex items-center justify-between border-t border-hairline pt-4">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78716C]">
-                        {dish.tags.join(" · ")}
-                      </span>
-                      {qty === 0 ? (
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/85 via-[#14110F]/15 to-transparent" />
+                    <span className="pointer-events-none absolute top-4 left-5 font-serif text-6xl italic leading-none text-[#F6F0E6]/90 drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] sm:text-7xl">
+                      01
+                    </span>
+                    <span className="absolute top-5 right-5 border border-[#F6F0E6]/22 bg-[#14110F]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E8C59B] backdrop-blur-xs">
+                      Chef&apos;s Signature
+                    </span>
+
+                    {/* Quick Add Overlay */}
+                    <div className="absolute right-5 bottom-5">
+                      {getItemQty(heroDish.id) === 0 ? (
                         <button
                           type="button"
-                          onClick={() => addToBag(dish)}
-                          className="inline-flex items-center gap-1.5 border border-[#1C1917] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                          onClick={() => {
+                            addToBag(heroDish);
+                            flashToast(`Added ${heroDish.name} to bag`);
+                          }}
+                          className="inline-flex items-center gap-2 bg-[#D4724E] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] shadow-lg hover:bg-[#E08460] transition-colors cursor-pointer"
                         >
-                          <Plus className="h-3 w-3" />
-                          Add to Bag
+                          <Plus className="h-3.5 w-3.5" /> Add to Bag
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-2 border border-[#A34828] bg-[#F1EAE0] px-2 py-1">
+                        <div className="inline-flex items-center border border-[#F6F0E6]/25 bg-[#14110F]/90 backdrop-blur-xs">
                           <button
                             type="button"
-                            onClick={() => updateBagQty(dish.id, -1)}
-                            aria-label={`Decrease ${dish.name}`}
-                            className="p-0.5 hover:text-[#A34828] cursor-pointer"
+                            onClick={() => updateBagQty(heroDish.id, -1)}
+                            aria-label={`Decrease quantity of ${heroDish.name}`}
+                            className="px-3 py-2 text-[#F6F0E6] hover:text-[#D4724E] cursor-pointer"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="font-mono text-xs">{qty}</span>
+                          <span className="px-2.5 font-mono text-xs text-[#E8C59B]">
+                            {getItemQty(heroDish.id)}
+                          </span>
                           <button
                             type="button"
-                            onClick={() => updateBagQty(dish.id, 1)}
-                            aria-label={`Increase ${dish.name}`}
-                            className="p-0.5 hover:text-[#A34828] cursor-pointer"
+                            onClick={() => updateBagQty(heroDish.id, 1)}
+                            aria-label={`Increase quantity of ${heroDish.name}`}
+                            className="px-3 py-2 text-[#F6F0E6] hover:text-[#D4724E] cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -585,106 +635,270 @@ export default function KaruraExperience() {
                       )}
                     </div>
                   </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                    <div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-3">
+                        <h3 className="font-serif text-3xl font-normal text-[#F6F0E6] sm:text-4xl">
+                          {heroDish.name}
+                        </h3>
+                        <span className="font-mono text-base font-medium text-[#E8C59B]">
+                          {formatKsh(heroDish.priceKsh)}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-[#F6F0E6]/74 sm:text-[15px]">
+                        {heroDish.description}
+                      </p>
+                    </div>
+                    {heroDish.pairing && (
+                      <p className="mt-5 border-t border-[#F6F0E6]/10 pt-4 font-serif text-base italic text-[#C9A16B]">
+                        {heroDish.pairing}
+                      </p>
+                    )}
+                  </div>
                 </article>
-              );
-            })}
+              </EditorialReveal>
+            )}
+
+            {/* Right Asymmetric Duo: Dishes 02 & 03 */}
+            <div className="flex flex-col gap-8 lg:col-span-5">
+              {secondaryDishes.map((dish, idx) => {
+                const qty = getItemQty(dish.id);
+                const numeral = `0${idx + 2}`;
+                return (
+                  <EditorialReveal key={dish.id} delayMs={(idx + 1) * 110} className="flex-1 flex">
+                    <article className="group relative flex w-full flex-col justify-between border border-[#F6F0E6]/12 bg-[#1B1714] overflow-hidden">
+                      <div className="relative aspect-[16/9] overflow-hidden bg-[#0E0C0A]">
+                        <img
+                          src={dish.image}
+                          alt={dish.name}
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/80 via-transparent to-transparent" />
+                        <span className="pointer-events-none absolute top-3 left-4 font-serif text-5xl italic leading-none text-[#F6F0E6]/90 drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
+                          {numeral}
+                        </span>
+
+                        <div className="absolute right-3.5 bottom-3.5">
+                          {qty === 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                addToBag(dish);
+                                flashToast(`Added ${dish.name} to bag`);
+                              }}
+                              className="inline-flex items-center gap-1.5 bg-[#F6F0E6] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#D4724E] transition-colors cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3" /> Add
+                            </button>
+                          ) : (
+                            <div className="inline-flex items-center border border-[#F6F0E6]/25 bg-[#14110F]/90">
+                              <button
+                                type="button"
+                                onClick={() => updateBagQty(dish.id, -1)}
+                                aria-label={`Decrease quantity of ${dish.name}`}
+                                className="px-2.5 py-1.5 text-[#F6F0E6] hover:text-[#D4724E] cursor-pointer"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="px-2 font-mono text-xs text-[#E8C59B]">{qty}</span>
+                              <button
+                                type="button"
+                                onClick={() => updateBagQty(dish.id, 1)}
+                                aria-label={`Increase quantity of ${dish.name}`}
+                                className="px-2.5 py-1.5 text-[#F6F0E6] hover:text-[#D4724E] cursor-pointer"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-5 sm:p-6">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <h3 className="font-serif text-2xl font-normal text-[#F6F0E6]">
+                            {dish.name}
+                          </h3>
+                          <span className="shrink-0 font-mono text-sm text-[#E8C59B]">
+                            {formatKsh(dish.priceKsh)}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-[#F6F0E6]/70 sm:text-sm">
+                          {dish.description}
+                        </p>
+                      </div>
+                    </article>
+                  </EditorialReveal>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Provenance Architectural Pillars */}
+          <div className="mt-14 grid gap-6 border-t border-[#F6F0E6]/12 pt-10 sm:grid-cols-3">
+            <div className="flex items-start gap-4">
+              <Flame className="mt-0.5 h-5 w-5 shrink-0 text-[#D4724E]" />
+              <div>
+                <p className="font-serif text-xl text-[#F6F0E6]">Live Acacia Hearth</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
+                  Seasoned Kenyan acacia hardwood coals fired daily for slow-smoked cuts and charred garden vegetables.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <Utensils className="mt-0.5 h-5 w-5 shrink-0 text-[#C9A16B]" />
+              <div>
+                <p className="font-serif text-xl text-[#F6F0E6]">Karen &amp; Coast Provenance</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
+                  Heirloom greens from Karen growers, Rift Valley highland lamb, and line-caught seafood from Lamu.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <Coffee className="mt-0.5 h-5 w-5 shrink-0 text-[#D4724E]" />
+              <div>
+                <p className="font-serif text-xl text-[#F6F0E6]">Single-Origin Nyeri AA</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
+                  High-altitude washed Kenyan lots roasted weekly and brewed to order for morning bakery and dessert service.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Menu & Live Takeaway Cart (#menu) */}
-      <section id="menu" className="border-b border-hairline bg-[#F1EAE0]/45 py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A34828]">
-                02 / Seasonal Menu &amp; Takeaway
-              </p>
-              <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl text-[#1C1917]">
-                Dine in Karen or order to your door
-              </h2>
+      {/* CHAPTER 02: THE PRINTED-MENU EDITORIAL SPREAD (WARM LINEN) */}
+      <section id="menu" className="bg-[#FAF7F2] py-20 text-[#1C1917] sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <EditorialReveal>
+            <div className="flex flex-col justify-between gap-6 border-b border-[#1C1917]/15 pb-8 lg:flex-row lg:items-end">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A34828]">
+                  Chapter II · The Printed Menu &amp; Takeaway Pass
+                </p>
+                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.04] tracking-tight text-[#1C1917] sm:text-6xl">
+                  The Kitchen &amp; Coffee Bar
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setConciergeOpen(true)}
+                  className="inline-flex items-center gap-2 border border-[#1C1917]/20 bg-[#F1EAE0] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#A34828]" /> Ask Wine &amp; Pairing Advice
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBagOpen(true)}
+                  className="inline-flex items-center gap-2 bg-[#1C1917] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors cursor-pointer"
+                >
+                  <ShoppingBag className="h-3.5 w-3.5 text-[#E8C59B]" />
+                  Bag ({bagCount}) · {formatKsh(bagSubtotal)}
+                </button>
+              </div>
+            </div>
+          </EditorialReveal>
+
+          {/* Editorial Category Tabs & Dietary Filter */}
+          <div className="mt-7 flex flex-col justify-between gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+              {MENU_CATEGORIES.map((cat) => {
+                const active = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={[
+                      "relative px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                      active
+                        ? "bg-[#1C1917] text-[#FAF7F2]"
+                        : "text-[#57534E] hover:bg-[#F1EAE0] hover:text-[#1C1917]",
+                    ].join(" ")}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Dietary filter */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mr-1">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#78716C]">
                 Filter:
               </span>
-              {(["All", "Signature", "GF", "V"] as const).map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => setDietaryFilter(tag)}
-                  className={`border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                    dietaryFilter === tag
-                      ? "border-[#3F523B] bg-[#3F523B] text-[#FAF7F2]"
-                      : "border-hairline bg-[#FAF7F2] text-[#57534E] hover:border-[#1C1917]"
-                  }`}
-                >
-                  {tag === "All" ? "All Dishes" : tag === "V" ? "Vegetarian (V)" : tag}
-                </button>
-              ))}
+              {(["All", "Signature", "GF", "V"] as const).map((tag) => {
+                const active = dietaryFilter === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => setDietaryFilter(tag)}
+                    className={[
+                      "border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                      active
+                        ? "border-[#A34828] bg-[#A34828] text-[#FAF7F2]"
+                        : "border-hairline bg-[#FAF7F2] text-[#57534E] hover:border-[#1C1917]",
+                    ].join(" ")}
+                  >
+                    {tag === "All" ? "All" : tag === "GF" ? "Gluten-Free" : tag === "V" ? "Vegetarian" : "Chef's Pick"}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Category underlined editorial tabs */}
-          <div className="mt-6 flex gap-6 overflow-x-auto border-b border-hairline pb-0.5">
-            {MENU_CATEGORIES.map((cat) => {
-              const active = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`shrink-0 border-b-2 pb-3 text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                    active
-                      ? "border-[#A34828] text-[#1C1917]"
-                      : "border-transparent text-[#57534E] hover:text-[#1C1917]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Two-column editorial menu ledger */}
-          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+          {/* Bespoke 2-Column Printed Menu Ledger */}
+          <div className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2">
             {filteredMenu.map((item) => {
               const qty = getItemQty(item.id);
+              const isSig = item.tags.includes("Signature");
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between border-b border-hairline pb-5"
+                  className={[
+                    "group relative flex flex-col justify-between border-b border-[#1C1917]/12 bg-[#FAF7F2] py-5 transition-all duration-200 hover:bg-[#F4EDE3]/65 sm:px-4",
+                    isSig ? "border-l-2 border-l-[#A34828] pl-4" : "pl-2",
+                  ].join(" ")}
                 >
                   <div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#1C1917]">
+                    <div className="flex items-baseline gap-3">
+                      <h3 className="font-serif text-2xl font-medium text-[#1C1917] leading-snug">
                         {item.name}
                       </h3>
-                      <span className="shrink-0 font-mono text-sm font-medium text-[#A34828]">
+                      <span className="hidden flex-1 border-b border-dotted border-[#1C1917]/25 sm:block" />
+                      <span className="ml-auto shrink-0 font-mono text-sm font-semibold tabular-nums text-[#1C1917]">
                         {formatKsh(item.priceKsh)}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+
+                    <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
                       {item.description}
                     </p>
+
                     {item.pairing && (
-                      <p className="mt-1.5 font-serif italic text-xs text-[#3F523B]">
+                      <p className="mt-2 font-serif text-sm italic text-[#86381D]">
                         {item.pairing}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-3.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78716C]">
                         {item.category}
                       </span>
                       {item.tags.map((t) => (
                         <span
                           key={t}
-                          className="border border-hairline bg-[#FAF7F2] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#3F523B]"
+                          className={[
+                            "px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em]",
+                            t === "Signature"
+                              ? "bg-[#A34828]/12 text-[#A34828]"
+                              : "bg-[#1C1917]/6 text-[#57534E]",
+                          ].join(" ")}
                         >
                           {t}
                         </span>
@@ -694,30 +908,32 @@ export default function KaruraExperience() {
                     {qty === 0 ? (
                       <button
                         type="button"
-                        onClick={() => addToBag(item)}
-                        className="inline-flex items-center gap-1 border border-hairline bg-[#FAF7F2] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#1C1917] hover:border-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                        onClick={() => {
+                          addToBag(item);
+                          flashToast(`Added ${item.name} to bag`);
+                        }}
+                        className="inline-flex items-center gap-1.5 border border-[#1C1917]/25 bg-[#FAF7F2] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#1C1917] hover:border-[#A34828] hover:bg-[#A34828] hover:text-[#FAF7F2] transition-colors cursor-pointer"
                       >
-                        <Plus className="h-3 w-3" />
-                        Add
+                        <Plus className="h-3 w-3" /> Add
                       </button>
                     ) : (
-                      <div className="inline-flex items-center gap-2.5 border border-[#A34828] bg-[#FAF7F2] px-2.5 py-1">
+                      <div className="inline-flex items-center border border-[#1C1917] bg-[#1C1917] text-[#FAF7F2]">
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.id, -1)}
-                          aria-label={`Remove one ${item.name}`}
-                          className="hover:text-[#A34828] cursor-pointer"
+                          aria-label={`Decrease quantity of ${item.name}`}
+                          className="px-2.5 py-1.5 hover:text-[#E8C59B] cursor-pointer"
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-3 w-3" />
                         </button>
-                        <span className="font-mono text-xs font-medium">{qty}</span>
+                        <span className="px-2 font-mono text-xs">{qty}</span>
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.id, 1)}
-                          aria-label={`Add one ${item.name}`}
-                          className="hover:text-[#A34828] cursor-pointer"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          className="px-2.5 py-1.5 hover:text-[#E8C59B] cursor-pointer"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-3 w-3" />
                         </button>
                       </div>
                     )}
@@ -729,130 +945,141 @@ export default function KaruraExperience() {
         </div>
       </section>
 
-      {/* Interactive 3D Dining Map + Table Reservations (#reserve) */}
-      <section id="reserve" className="border-b border-hairline py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="border-b border-hairline pb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A34828]">
-              03 / Table Reservations &amp; 3D Spatial Floorplan
-            </p>
-            <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl text-[#1C1917]">
-              Choose your room before you arrive
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#57534E]">
-              Explore our sunlit Garden Terrace, open-hearth Main Dining Room, or candlelit Private
-              Chef&apos;s Table in 3D. Selecting a zone updates your reservation instantaneously.
-            </p>
-          </div>
+      {/* CHAPTER 03: 3D ARCHITECTURAL DINING ROOM & RESERVATIONS EXHIBITION (DEEP BOTANICAL CHARCOAL) */}
+      <section
+        id="reserve"
+        className="relative bg-[#161B17] py-20 text-[#F6F0E6] sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <EditorialReveal>
+            <div className="flex flex-col justify-between gap-6 border-b border-[#F6F0E6]/12 pb-10 lg:flex-row lg:items-end">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
+                  Chapter III · Interactive 3D Dining Rooms
+                </p>
+                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
+                  Inspect the Room,{" "}
+                  <em className="italic text-[#E8C59B]">Reserve Your Table.</em>
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-[#F6F0E6]/72">
+                Click any dining room in our architectural maquette — sunlit cedar terrace, open
+                acacia hearth, or candlelit chef&apos;s cellar — and your reservation desk syncs live.
+              </p>
+            </div>
+          </EditorialReveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left: Interactive Three.js 3D Architectural Dining Room Map */}
+          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
+            {/* Large 3D Architectural Exhibition Stage */}
             <div className="lg:col-span-7">
               <DiningRoom3D selectedZone={selectedZone} onSelectZone={setSelectedZone} />
             </div>
 
-            {/* Right: Live Reservation Form synced to 3D map */}
+            {/* Elevated Warm Parchment Reservation Desk Card */}
             <div className="lg:col-span-5">
-              <div className="border border-hairline bg-[#F1EAE0]/55 p-6">
-                <div className="flex items-center justify-between border-b border-hairline pb-3.5">
-                  <h3 className="font-serif text-2xl text-[#1C1917]">Reserve a Table</h3>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3F523B]">
-                    Instant Code
-                  </span>
-                </div>
-
+              <div className="border-t-4 border-t-[#D4724E] bg-[#FAF7F2] p-6 text-[#1C1917] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)] sm:p-8">
                 {resReceipt ? (
-                  <div className="mt-5 space-y-4">
-                    <div className="flex items-center gap-2 text-[#3F523B]">
+                  <div className="space-y-5">
+                    <div className="flex items-center gap-2.5 text-[#3F523B]">
                       <CheckCircle2 className="h-5 w-5" />
-                      <span className="font-mono text-xs uppercase tracking-[0.16em]">
-                        Table Request Logged
+                      <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                        Table Confirmed
                       </span>
                     </div>
-                    <p className="font-serif text-3xl text-[#1C1917]">
-                      Ref{" "}
-                      <span className="font-mono text-2xl text-[#A34828]">{resReceipt.code}</span>
-                    </p>
-                    <div className="border-y border-hairline py-3 text-sm text-[#57534E] space-y-1">
-                      <p>
-                        <strong className="text-[#1C1917]">Zone:</strong> {resReceipt.zone}
-                      </p>
-                      <p>
-                        <strong className="text-[#1C1917]">Date &amp; Time:</strong>{" "}
-                        {resReceipt.date} at {resReceipt.timeSlot}
-                      </p>
-                      <p>
-                        <strong className="text-[#1C1917]">Party:</strong> {resReceipt.partySize}{" "}
-                        guests
-                      </p>
+                    <h3 className="font-serif text-3xl text-[#1C1917]">
+                      We look forward to welcoming you.
+                    </h3>
+                    <div className="border border-hairline bg-[#F1EAE0]/70 p-4 font-mono text-xs space-y-1.5">
+                      <div className="flex justify-between">
+                        <span className="text-[#57534E]">Reference</span>
+                        <strong className="text-[#A34828]">{resReceipt.code}</strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-[#57534E]">Room</span>
+                        <span>{resReceipt.zone}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-[#57534E]">Date &amp; Time</span>
+                        <span>
+                          {resReceipt.date} · {resReceipt.timeSlot}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-[#57534E]">Party</span>
+                        <span>{resReceipt.partySize} Guests</span>
+                      </div>
                     </div>
+
                     <div className="flex flex-wrap gap-2.5">
-                      <a
-                        href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(resReceipt.whatsappText)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#3F523B] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#2F3F2C] transition-colors"
-                      >
-                        <span>WhatsApp Confirm</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
                       <button
                         type="button"
                         onClick={() => downloadIcsFile(resReceipt)}
-                        className="border border-hairline bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                        className="flex-1 border border-[#1C1917] bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1C1917] hover:bg-[#F1EAE0] cursor-pointer"
                       >
-                        Add to Calendar
+                        Add to Calendar (.ics)
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setResReceipt(null)}
-                        className="text-xs underline text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+                      <a
+                        href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(resReceipt.whatsappText)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#1C1917] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828]"
                       >
-                        Book another table
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleReservationSubmit} className="mt-5 space-y-4">
-                    {/* Synced Zone Selector */}
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                        Seating Zone (Synced with 3D Map)
-                      </label>
-                      <select
-                        value={selectedZone}
-                        onChange={(e) => setSelectedZone(e.target.value as SeatingZone)}
-                        className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
-                      >
-                        {SEATING_ZONES.map((z) => (
-                          <option key={z.id} value={z.id}>
-                            {z.shortLabel} ({z.capacity})
-                          </option>
-                        ))}
-                      </select>
+                        WhatsApp Desk <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setResReceipt(null)}
+                      className="text-xs underline underline-offset-4 text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+                    >
+                      Make another reservation
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleReservationSubmit} className="space-y-4">
+                    <div className="flex items-baseline justify-between border-b border-hairline pb-4">
                       <div>
-                        <label className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
+                          Instant Table Desk
+                        </p>
+                        <h3 className="mt-1 font-serif text-2xl text-[#1C1917]">
+                          {selectedZone}
+                        </h3>
+                      </div>
+                      <span className="border border-[#A34828]/30 bg-[#A34828]/8 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A34828]">
+                        Live Sync
+                      </span>
+                    </div>
+
+                    {resError && (
+                      <div className="border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
+                        {resError}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <label className="block">
+                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           <Calendar className="h-3 w-3 text-[#A34828]" /> Date *
-                        </label>
+                        </span>
                         <input
                           type="date"
                           required
                           value={resDate}
                           onChange={(e) => setResDate(e.target.value)}
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
-                      <div>
-                        <label className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                      </label>
+
+                      <label className="block">
+                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           <Clock className="h-3 w-3 text-[#A34828]" /> Time *
-                        </label>
+                        </span>
                         <select
                           value={resTime}
                           onChange={(e) => setResTime(e.target.value)}
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         >
                           {TIME_SLOTS.map((slot) => (
                             <option key={slot} value={slot}>
@@ -860,104 +1087,107 @@ export default function KaruraExperience() {
                             </option>
                           ))}
                         </select>
-                      </div>
+                      </label>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                      <label className="block">
+                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           <Users className="h-3 w-3 text-[#A34828]" /> Guests *
-                        </label>
+                        </span>
                         <select
                           value={partySize}
                           onChange={(e) => setPartySize(Number(e.target.value))}
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         >
-                          {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14].map((n) => (
                             <option key={n} value={n}>
                               {n} {n === 1 ? "Guest" : "Guests"}
                             </option>
                           ))}
                         </select>
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                      </label>
+
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           Occasion
-                        </label>
+                        </span>
                         <input
                           type="text"
                           value={occasion}
                           onChange={(e) => setOccasion(e.target.value)}
                           placeholder="Birthday, Lunch…"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
+                      </label>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                    <div className="grid grid-cols-2 gap-3">
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           Full Name *
-                        </label>
+                        </span>
                         <input
                           type="text"
                           required
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="Your name"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                      </label>
+
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           Phone / WhatsApp *
-                        </label>
+                        </span>
                         <input
                           type="tel"
                           required
                           value={guestPhone}
                           onChange={(e) => setGuestPhone(e.target.value)}
                           placeholder="+254 7XX XXX XXX"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
+                      </label>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                    <div className="grid grid-cols-2 gap-3">
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
                           Email (Optional)
-                        </label>
+                        </span>
                         <input
                           type="email"
                           value={guestEmail}
                           onChange={(e) => setGuestEmail(e.target.value)}
                           placeholder="you@domain.co.ke"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                          Dietary / Seating Notes
-                        </label>
+                      </label>
+
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                          Dietary / Notes
+                        </span>
                         <input
                           type="text"
                           value={resNotes}
                           onChange={(e) => setResNotes(e.target.value)}
                           placeholder="Allergies, high chair…"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-hairline bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#A34828] focus:outline-none"
                         />
-                      </div>
+                      </label>
                     </div>
-
-                    {resError && <p className="text-xs text-[#A34828]">{resError}</p>}
 
                     <button
                       type="submit"
                       disabled={resSubmitting}
-                      className="w-full bg-[#1C1917] py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
+                      className="mt-2 w-full bg-[#1C1917] py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
                     >
-                      {resSubmitting ? "Confirming Table…" : `Confirm ${selectedZone} Table`}
+                      {resSubmitting
+                        ? "Confirming Table…"
+                        : `Confirm ${selectedZone} Table`}
                     </button>
                   </form>
                 )}
@@ -967,124 +1197,160 @@ export default function KaruraExperience() {
         </div>
       </section>
 
-      {/* Private Dining & Events (#private-dining) */}
-      <section id="private-dining" className="border-b border-hairline bg-[#1C1917] text-[#FAF7F2] py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8C59B]">
-                04 / Private Dining &amp; Gatherings
+      {/* CHAPTER 04: FULL-BLEED PRIVATE DINING ATMOSPHERIC SPREAD */}
+      <section
+        id="private-dining"
+        className="relative overflow-hidden bg-[#14110F] py-24 text-[#F6F0E6] sm:py-32"
+      >
+        {/* Full-bleed candlelit private dining photograph */}
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src="/images/private-dining.webp"
+            alt="Candlelit Private Chef's Table at Karura Table in Karen"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14110F]/92 via-[#14110F]/72 to-[#14110F]/84" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Editorial Copy & Packages */}
+            <EditorialReveal className="lg:col-span-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
+                Chapter IV · Private Dining &amp; Celebrations
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-5xl leading-tight text-[#FAF7F2]">
-                The Chef&apos;s Table &amp; Garden Buyouts
+              <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.03] text-[#F6F0E6] sm:text-6xl">
+                Candlelit Gatherings &amp;{" "}
+                <em className="italic text-[#E8C59B]">The Chef&apos;s Table.</em>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#D6D3D1]">
-                Host executive board dinners, investor evenings, or milestone celebrations around
-                our candlelit walnut table or across the entire cedar garden pergola.
+              <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#F6F0E6]/78 sm:text-base">
+                Host executive dinners, intimate milestone celebrations, or full garden buyouts
+                with bespoke multi-course wood-fire tasting menus and dedicated sommelier service.
               </p>
 
-              <div className="mt-6 overflow-hidden border border-[#FAF7F2]/15">
-                <img
-                  src="/images/private-dining.webp"
-                  alt="Candlelit Private Chef's Table at Karura Table in Karen, Nairobi"
-                  className="aspect-[16/10] w-full object-cover"
-                />
+              <div className="mt-8 space-y-3">
+                {PRIVATE_PACKAGES.map((pkg) => {
+                  const selected = privPackage === pkg.name;
+                  return (
+                    <button
+                      key={pkg.name}
+                      type="button"
+                      onClick={() => setPrivPackage(pkg.name)}
+                      className={[
+                        "w-full border p-4 text-left backdrop-blur-xs transition-all cursor-pointer",
+                        selected
+                          ? "border-[#D4724E] bg-[#14110F]/80"
+                          : "border-[#F6F0E6]/16 bg-[#14110F]/55 hover:border-[#F6F0E6]/35",
+                      ].join(" ")}
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-serif text-xl text-[#F6F0E6]">{pkg.name}</span>
+                        <span className="font-mono text-xs text-[#E8C59B]">{pkg.priceLabel}</span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/68">
+                        {pkg.guests} · {pkg.description}
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
+            </EditorialReveal>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {PRIVATE_PACKAGES.map((pkg) => (
-                  <div
-                    key={pkg.name}
-                    className="border border-[#FAF7F2]/15 bg-[#FAF7F2]/[0.03] p-4"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8C59B]">
-                      {pkg.guests} · {pkg.priceLabel}
-                    </p>
-                    <h3 className="mt-1.5 font-serif text-xl text-[#FAF7F2]">{pkg.name}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#D6D3D1]">
-                      {pkg.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="border border-[#FAF7F2]/15 bg-[#FAF7F2] p-6 text-[#1C1917] sm:p-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A34828]">
-                  Direct Event Concierge
-                </p>
-                <h3 className="mt-1 font-serif text-3xl text-[#1C1917]">
-                  Enquire for Private Dining
-                </h3>
-
+            {/* Frosted Dark-Plaster Inquiry Card */}
+            <EditorialReveal delayMs={120} className="lg:col-span-6">
+              <div className="border border-[#F6F0E6]/18 bg-[#14110F]/82 p-6 backdrop-blur-md shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] sm:p-8">
                 {privReceipt ? (
-                  <div className="mt-5 space-y-4 border-t border-hairline pt-5">
-                    <div className="flex items-center gap-2 text-[#3F523B]">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 text-[#E8C59B]">
                       <CheckCircle2 className="h-5 w-5" />
-                      <span className="font-mono text-xs uppercase tracking-[0.16em]">
-                        Private Event Logged · {privReceipt.code}
+                      <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                        Enquiry Logged · {privReceipt.code}
                       </span>
                     </div>
-                    <p className="text-sm text-[#57534E]">
-                      Our Events Manager has received your enquiry in the live ops desk and will
-                      send a bespoke menu proposal within 2 hours.
-                    </p>
-                    <div className="flex flex-wrap gap-3">
+                    <h3 className="font-serif text-3xl text-[#F6F0E6]">
+                      Our Events Maître D&apos; will respond within 2 hours.
+                    </h3>
+                    <div className="flex flex-wrap gap-3 pt-2">
                       <a
                         href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(privReceipt.whatsappText)}`}
                         target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#3F523B] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2]"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 bg-[#D4724E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460]"
                       >
-                        Message Events Desk on WhatsApp
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        Message Events Desk <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                       <button
                         type="button"
                         onClick={() => setPrivReceipt(null)}
-                        className="text-xs underline text-[#57534E] cursor-pointer"
+                        className="border border-[#F6F0E6]/25 px-4 py-3 text-xs uppercase tracking-[0.14em] text-[#F6F0E6] hover:border-[#E8C59B] cursor-pointer"
                       >
-                        Send another enquiry
+                        New Enquiry
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handlePrivateSubmit} className="mt-5 space-y-4">
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                        Package
+                  <form onSubmit={handlePrivateSubmit} className="space-y-4">
+                    <div className="border-b border-[#F6F0E6]/14 pb-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4724E]">
+                        Private Events Desk
+                      </p>
+                      <h3 className="mt-1 font-serif text-2xl text-[#F6F0E6]">
+                        Request a Private Dining Proposal
+                      </h3>
+                    </div>
+
+                    {privError && (
+                      <div className="border border-red-400/40 bg-red-950/60 px-3.5 py-2.5 text-xs text-red-200">
+                        {privError}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                          Host Name *
+                        </span>
+                        <input
+                          type="text"
+                          required
+                          value={privName}
+                          onChange={(e) => setPrivName(e.target.value)}
+                          placeholder="Your name or company"
+                          className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2.5 text-sm text-[#F6F0E6] placeholder:text-[#F6F0E6]/35 focus:border-[#D4724E] focus:outline-none"
+                        />
                       </label>
-                      <select
-                        value={privPackage}
-                        onChange={(e) => setPrivPackage(e.target.value)}
-                        className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
-                      >
-                        {PRIVATE_PACKAGES.map((p) => (
-                          <option key={p.name} value={p.name}>
-                            {p.name} ({p.priceLabel})
-                          </option>
-                        ))}
-                      </select>
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                          Phone / WhatsApp *
+                        </span>
+                        <input
+                          type="tel"
+                          required
+                          value={privPhone}
+                          onChange={(e) => setPrivPhone(e.target.value)}
+                          placeholder="+254 7XX XXX XXX"
+                          className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2.5 text-sm text-[#F6F0E6] placeholder:text-[#F6F0E6]/35 focus:border-[#D4724E] focus:outline-none"
+                        />
+                      </label>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
                           Preferred Date *
-                        </label>
+                        </span>
                         <input
                           type="date"
                           required
                           value={privDate}
                           onChange={(e) => setPrivDate(e.target.value)}
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2.5 text-sm text-[#F6F0E6] [color-scheme:dark] focus:border-[#D4724E] focus:outline-none"
                         />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                          Estimated Guests *
-                        </label>
+                      </label>
+                      <label className="block">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                          Guest Count *
+                        </span>
                         <input
                           type="number"
                           min={6}
@@ -1092,163 +1358,139 @@ export default function KaruraExperience() {
                           required
                           value={privGuests}
                           onChange={(e) => setPrivGuests(Number(e.target.value))}
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
+                          className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2.5 text-sm text-[#F6F0E6] focus:border-[#D4724E] focus:outline-none"
                         />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                          Host Name *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={privName}
-                          onChange={(e) => setPrivName(e.target.value)}
-                          placeholder="e.g. Amina Hassan"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                          Phone / WhatsApp *
-                        </label>
-                        <input
-                          type="tel"
-                          required
-                          value={privPhone}
-                          onChange={(e) => setPrivPhone(e.target.value)}
-                          placeholder="+254 7XX XXX XXX"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
-                        Email &amp; Menu Preferences
                       </label>
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <input
-                          type="email"
-                          value={privEmail}
-                          onChange={(e) => setPrivEmail(e.target.value)}
-                          placeholder="host@company.co.ke"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
-                        />
-                        <input
-                          type="text"
-                          value={privNotes}
-                          onChange={(e) => setPrivNotes(e.target.value)}
-                          placeholder="Wine pairing, dietary notes…"
-                          className="w-full border border-hairline bg-[#FAF7F2] px-3 py-2.5 text-sm focus:border-[#A34828] focus:outline-none"
-                        />
-                      </div>
                     </div>
 
-                    {privError && <p className="text-xs text-[#A34828]">{privError}</p>}
+                    <label className="block">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        Email (Optional)
+                      </span>
+                      <input
+                        type="email"
+                        value={privEmail}
+                        onChange={(e) => setPrivEmail(e.target.value)}
+                        placeholder="events@company.co.ke"
+                        className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2.5 text-sm text-[#F6F0E6] placeholder:text-[#F6F0E6]/35 focus:border-[#D4724E] focus:outline-none"
+                      />
+                    </label>
+
+                    <label className="block">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        Menu Preferences / Event Notes
+                      </span>
+                      <textarea
+                        rows={2}
+                        value={privNotes}
+                        onChange={(e) => setPrivNotes(e.target.value)}
+                        placeholder="Wine pairing, dietary requests, floral setup…"
+                        className="mt-1.5 w-full border border-[#F6F0E6]/18 bg-[#1C1815]/90 px-3 py-2 text-sm text-[#F6F0E6] placeholder:text-[#F6F0E6]/35 focus:border-[#D4724E] focus:outline-none"
+                      />
+                    </label>
 
                     <button
                       type="submit"
                       disabled={privSubmitting}
-                      className="w-full bg-[#A34828] py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#86381D] disabled:opacity-50 transition-colors cursor-pointer"
+                      className="w-full bg-[#D4724E] py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#14110F] hover:bg-[#E08460] disabled:opacity-50 transition-colors cursor-pointer"
                     >
-                      {privSubmitting ? "Sending Enquiry…" : "Request Private Dining Proposal"}
+                      {privSubmitting ? "Sending Proposal Request…" : "Send Private Dining Enquiry"}
                     </button>
                   </form>
                 )}
               </div>
-            </div>
+            </EditorialReveal>
           </div>
         </div>
       </section>
 
-      {/* Editorial Footer */}
-      <footer className="bg-[#FAF7F2] py-12">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <p className="font-serif text-3xl text-[#1C1917]">Karura Table</p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#57534E]">
-              Wood-fire kitchen, Kenyan AA coffee bar, and indigenous garden dining room on Karen
-              Road, Nairobi.
-            </p>
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-[#57534E]">
-              <MapPin className="h-3.5 w-3.5 text-[#A34828]" />
-              {BRAND.address}
-            </p>
-          </div>
+      {/* ARCHITECTURAL EDITORIAL FOOTER */}
+      <footer className="border-t border-[#F6F0E6]/12 bg-[#0F0D0B] text-[#F6F0E6]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="font-serif text-4xl font-normal tracking-tight text-[#F6F0E6]">
+                Karura Table
+              </p>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#F6F0E6]/65">
+                {BRAND.tagline}. Open daily for Nyeri AA pour-overs, garden lunches, and live acacia
+                wood-fire dinner service in Karen, Nairobi.
+              </p>
+              <p className="mt-4 flex items-center gap-2 font-mono text-xs text-[#C9A16B]">
+                <MapPin className="h-3.5 w-3.5 text-[#D4724E]" />
+                {BRAND.address}
+              </p>
+            </div>
 
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
-              Service Hours
-            </p>
-            <ul className="mt-3 space-y-1.5 text-sm text-[#57534E]">
-              {BRAND.hours.map((h) => (
-                <li key={h.service} className="flex justify-between gap-4">
-                  <span>{h.service}</span>
-                  <span className="font-mono text-xs text-[#1C1917]">{h.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="md:col-span-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4724E]">
+                Service Hours
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#F6F0E6]/75">
+                {BRAND.hours.map((h) => (
+                  <li key={h.service} className="flex justify-between border-b border-[#F6F0E6]/8 pb-2">
+                    <span>{h.service}</span>
+                    <span className="font-mono text-xs text-[#C9A16B]">{h.time}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
-              Direct Contact &amp; Ops
-            </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#57534E]">
-              <li>
-                <a
-                  href={`https://wa.me/${BRAND.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#A34828] transition-colors"
-                >
-                  WhatsApp: {BRAND.whatsappDisplay}
+            <div className="md:col-span-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4724E]">
+                Concierge &amp; Direct Links
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3 text-xs uppercase tracking-[0.14em] text-[#F6F0E6]/75">
+                <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
+                  The Hearth
                 </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="hover:text-[#A34828] transition-colors"
-                >
-                  {BRAND.email}
+                <a href="#menu" className="hover:text-[#D4724E] transition-colors">
+                  Menu &amp; Takeaway
                 </a>
-              </li>
-              <li>
-                <Link
-                  href="/admin"
-                  className="font-mono text-xs uppercase tracking-[0.12em] text-[#3F523B] hover:underline"
-                >
-                  Kitchen &amp; Reservations Ops →
+                <a href="#reserve" className="hover:text-[#D4724E] transition-colors">
+                  3D Rooms
+                </a>
+                <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">
+                  Private Dining
+                </a>
+                <Link href="/admin" className="hover:text-[#D4724E] transition-colors">
+                  Ops Dashboard
                 </Link>
-              </li>
-            </ul>
+                <button
+                  type="button"
+                  onClick={() => setConciergeOpen(true)}
+                  className="text-left text-[#E8C59B] hover:text-[#D4724E] transition-colors cursor-pointer"
+                >
+                  Ask Maître D&apos;
+                </button>
+              </div>
+              <p className="mt-6 font-mono text-xs text-[#F6F0E6]/50">
+                {BRAND.whatsappDisplay} · {BRAND.email}
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="mx-auto mt-10 flex max-w-6xl flex-col items-start justify-between gap-2 border-t border-hairline px-4 pt-6 text-xs text-[#78716C] sm:flex-row sm:items-center sm:px-6">
-          <span>© {new Date().getFullYear()} Karura Table · Karen, Nairobi</span>
-          <span>
-            Premium Hospitality Flagship by{" "}
-            <a
-              href="https://origin-technologies.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#1C1917] underline hover:text-[#A34828]"
-            >
-              Origin Technologies
-            </a>
-          </span>
+          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#F6F0E6]/10 pt-6 font-mono text-[11px] text-[#F6F0E6]/45 sm:flex-row sm:items-center">
+            <span>© {new Date().getFullYear()} Karura Table, Karen, Nairobi.</span>
+            <span>
+              Crafted by{" "}
+              <a
+                href="https://origin-technologies.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#C9A16B] hover:text-[#D4724E] transition-colors"
+              >
+                Origin Technologies
+              </a>
+            </span>
+          </div>
         </div>
       </footer>
 
       {/* Sticky Bottom Takeaway Bag Bar (only shown when items are in bag) */}
       {bagCount > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-[#1C1917] px-4 py-3 text-[#FAF7F2] shadow-xl">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#F6F0E6]/15 bg-[#14110F]/96 px-4 py-3 text-[#FAF7F2] backdrop-blur-md shadow-2xl">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <ShoppingBag className="h-4 w-4 text-[#E8C59B]" />
               <span className="text-xs sm:text-sm">
@@ -1260,7 +1502,7 @@ export default function KaruraExperience() {
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="bg-[#A34828] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#86381D] transition-colors cursor-pointer"
+              className="bg-[#D4724E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
             >
               Checkout
             </button>
@@ -1270,7 +1512,12 @@ export default function KaruraExperience() {
 
       {/* Subtle Action Toast */}
       {toastMsg && (
-        <div className={"fixed left-1/2 -translate-x-1/2 z-50 border border-[#FAF7F2]/20 bg-[#1C1917] px-4 py-2.5 font-mono text-xs text-[#FAF7F2] shadow-xl " + (bagCount > 0 ? "bottom-18" : "bottom-5")}>
+        <div
+          className={
+            "fixed left-1/2 -translate-x-1/2 z-50 border border-[#F6F0E6]/20 bg-[#14110F] px-4 py-2.5 font-mono text-xs text-[#F6F0E6] shadow-2xl " +
+            (bagCount > 0 ? "bottom-18" : "bottom-5")
+          }
+        >
           {toastMsg}
         </div>
       )}

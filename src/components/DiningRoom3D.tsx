@@ -117,7 +117,8 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
     const height = container.clientHeight || 390;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#F4EEE4");
+    scene.background = new THREE.Color("#181E19");
+    scene.fog = new THREE.Fog("#181E19", 18, 34);
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
     camera.position.set(0.2, 8.8, 10.6);
@@ -133,10 +134,10 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
-    const hemi = new THREE.HemisphereLight("#FFF9F0", "#C8B8A2", 1.15);
+    const hemi = new THREE.HemisphereLight("#FFF5E4", "#3B3126", 1.05);
     scene.add(hemi);
 
-    const sunLight = new THREE.DirectionalLight("#FFF1DC", 1.65);
+    const sunLight = new THREE.DirectionalLight("#FFE8C8", 1.85);
     sunLight.position.set(-7.5, 12.5, 6.5);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 1024;
@@ -150,7 +151,7 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
     sunLight.shadow.bias = -0.0008;
     scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight("#E6D8C5", 0.45);
+    const fillLight = new THREE.DirectionalLight("#D4A373", 0.58);
     fillLight.position.set(8, 5, -5);
     scene.add(fillLight);
 
@@ -158,8 +159,8 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
     const travertineTex = makeStoneTileTexture("#EDE4D6", "#D2C3AE", "#C5B49E");
     const walnutFloorTex = makePlankTexture("#5E4432", "#3B281C", "#2E1E14");
 
-    const plinthMat = new THREE.MeshStandardMaterial({ color: "#DFD5C6", roughness: 0.92, metalness: 0.02 });
-    const plinthTrimMat = new THREE.MeshStandardMaterial({ color: "#C8B9A4", roughness: 0.85 });
+    const plinthMat = new THREE.MeshStandardMaterial({ color: "#2A241E", roughness: 0.88, metalness: 0.08 });
+    const plinthTrimMat = new THREE.MeshStandardMaterial({ color: "#C9A16B", roughness: 0.42, metalness: 0.55 });
     const plasterMat = new THREE.MeshStandardMaterial({ color: "#F6F0E6", roughness: 0.9 });
     const cedarMat = new THREE.MeshStandardMaterial({ color: "#7B4E2D", roughness: 0.72 });
     const oakMat = new THREE.MeshStandardMaterial({ color: "#8E5D38", roughness: 0.62 });
@@ -670,75 +671,88 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
   const activeZoneMeta = SEATING_ZONES.find((z) => z.id === selectedZone) ?? SEATING_ZONES[0];
 
   return (
-    <div className="border border-hairline bg-[#FAF7F2]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-5 py-3.5">
+    <div className="border border-[#F6F0E6]/15 bg-[#121613] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+      {/* Top Exhibition Header & Zone Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F6F0E6]/12 px-5 py-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
-            Architectural Studio Maquette
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4724E]">
+            Interactive 3D Architectural Maquette
           </p>
-          <p className="font-serif text-lg text-[#1C1917]">
-            Click a room to inspect &amp; select your table zone
+          <p className="mt-0.5 font-serif text-xl text-[#F6F0E6]">
+            Select a dining room to inspect its lighting &amp; seating
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
-            <Move3d className="h-3.5 w-3.5 text-[#A34828]" />
+        <div className="flex items-center gap-2.5">
+          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F0E6]/55">
+            <Move3d className="h-3.5 w-3.5 text-[#C9A16B]" />
             Drag to orbit
           </span>
           <button
             type="button"
             onClick={toggleOverview}
-            className="inline-flex items-center gap-1.5 border border-hairline bg-[#F1EAE0] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#F6F0E6]/20 bg-[#1B221D] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F0E6] hover:border-[#D4724E] hover:text-[#E8C59B] transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-3 w-3 text-[#A34828]" />
-            {isOverview ? "Focus Room" : "Overview"}
+            <RotateCcw className="h-3 w-3 text-[#D4724E]" />
+            {isOverview ? "Focus Room" : "Full Overview"}
           </button>
         </div>
       </div>
 
-      <div className="relative h-[340px] w-full bg-[#F4EEE4] sm:h-[380px]">
-        <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D dining room architectural maquette" />
+      {/* Live Zone Switcher Bar above stage */}
+      <div className="grid grid-cols-3 border-b border-[#F6F0E6]/12 bg-[#161B17]">
+        {SEATING_ZONES.map((z, idx) => {
+          const isSelected = z.id === selectedZone;
+          return (
+            <button
+              key={z.id}
+              type="button"
+              onClick={() => onSelectZone(z.id)}
+              className={[
+                "relative flex items-center justify-center gap-2 px-3 py-3 text-center text-xs font-medium tracking-[0.06em] transition-all cursor-pointer",
+                idx > 0 ? "border-l border-[#F6F0E6]/10" : "",
+                isSelected
+                  ? "bg-[#D4724E] text-[#14110F] font-semibold"
+                  : "text-[#F6F0E6]/70 hover:bg-[#1E251F] hover:text-[#F6F0E6]",
+              ].join(" ")}
+            >
+              <span className="font-mono text-[10px] opacity-75">0{idx + 1}</span>
+              <span className="sm:hidden">{SHORT_LABELS[z.id]}</span>
+              <span className="hidden sm:inline">{z.id}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Dramatic Architectural 3D Canvas */}
+      <div className="relative h-[360px] w-full bg-[#181E19] sm:h-[440px]">
+        <div
+          ref={mountRef}
+          className="h-full w-full"
+          aria-label="Interactive 3D dining room architectural maquette"
+        />
 
         {hoveredZone && hoveredZone !== selectedZone && (
-          <div className="pointer-events-none absolute top-3 left-3 border border-hairline bg-[#FAF7F2]/95 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#1C1917] shadow-xs">
-            Click to select · {hoveredZone}
+          <div className="pointer-events-none absolute top-3.5 left-3.5 border border-[#F6F0E6]/20 bg-[#14110F]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F0E6] backdrop-blur-xs">
+            Click to focus · {hoveredZone}
           </div>
         )}
 
-        <div className="absolute inset-x-3 bottom-3 grid grid-cols-3 gap-1.5 border border-hairline bg-[#FAF7F2]/95 p-1.5 backdrop-blur-xs">
-          {SEATING_ZONES.map((z) => {
-            const isSelected = z.id === selectedZone;
-            const btnClass = [
-              "px-2 py-2 text-center text-[11px] font-medium tracking-[0.04em] transition-colors cursor-pointer",
-              isSelected
-                ? "bg-[#1C1917] text-[#FAF7F2]"
-                : "text-[#57534E] hover:bg-[#F1EAE0] hover:text-[#1C1917]",
-            ].join(" ");
-            return (
-              <button
-                key={z.id}
-                type="button"
-                onClick={() => onSelectZone(z.id)}
-                className={btnClass}
-              >
-                <span className="sm:hidden">{SHORT_LABELS[z.id]}</span>
-                <span className="hidden sm:inline">{z.id}</span>
-              </button>
-            );
-          })}
+        <div className="pointer-events-none absolute right-3.5 bottom-3.5 border border-[#F6F0E6]/15 bg-[#14110F]/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A16B] backdrop-blur-xs">
+          Active · {activeZoneMeta.id}
         </div>
       </div>
 
-      <div className="border-t border-hairline px-5 py-4">
+      {/* Room Specification Strip */}
+      <div className="border-t border-[#F6F0E6]/12 bg-[#141815] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="font-serif text-xl text-[#1C1917]">{activeZoneMeta.id}</h4>
-          <span className="font-mono text-xs text-[#57534E]">{activeZoneMeta.capacity}</span>
+          <h4 className="font-serif text-2xl text-[#F6F0E6]">{activeZoneMeta.id}</h4>
+          <span className="font-mono text-xs text-[#C9A16B]">{activeZoneMeta.capacity}</span>
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#F6F0E6]/72">
           {activeZoneMeta.ambiance}
         </p>
-        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A34828]">
-          Best for: {activeZoneMeta.bestFor}
+        <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4724E]">
+          Best for · {activeZoneMeta.bestFor}
         </p>
       </div>
     </div>

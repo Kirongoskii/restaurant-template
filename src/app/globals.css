@@ -3,12 +3,19 @@
 :root {
   --paper: #FAF7F2;
   --travertine: #F1EAE0;
+  --charred: #14110F;
+  --charred-elevated: #1C1815;
+  --olive-dark: #161B17;
   --ink: #1C1917;
   --ink-muted: #57534E;
+  --parchment: #F6F0E6;
   --terracotta: #A34828;
+  --terracotta-warm: #D4724E;
   --terracotta-dark: #86381D;
+  --brass: #C9A16B;
   --olive: #3F523B;
   --hairline: rgba(28, 25, 23, 0.12);
+  --hairline-light: rgba(246, 240, 230, 0.14);
 }
 
 @theme inline {
@@ -19,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--paper);
+  background-color: var(--charred);
   color: var(--ink);
 }
 
@@ -31,15 +38,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Editorial animations — intentionally active regardless of OS reduced-motion setting */
+/* Editorial motion — intentionally active regardless of OS reduced-motion setting */
 @keyframes fadeUpEditorial {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
   }
 }
 
@@ -54,17 +73,30 @@ body {
 
 @keyframes pulseEmber {
   0%, 100% {
-    opacity: 0.72;
+    opacity: 0.7;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.14);
+    transform: scale(1.16);
   }
 }
 
 .animate-editorial {
-  animation: fadeUpEditorial 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUpEditorial 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-editorial-delay-1 {
+  animation: fadeUpEditorial 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-editorial-delay-2 {
+  animation: fadeUpEditorial 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 26s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-marquee {
@@ -81,7 +113,33 @@ body {
   animation: pulseEmber 3.2s ease-in-out infinite;
 }
 
+/* Scroll-triggered editorial reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle organic hearth firelight glow (warm amber/terracotta, never neon) */
+.ember-glow-bg {
+  background-image:
+    radial-gradient(62% 48% at 18% 12%, rgba(163, 72, 40, 0.19) 0%, rgba(20, 17, 15, 0) 68%),
+    radial-gradient(48% 42% at 86% 78%, rgba(201, 161, 107, 0.11) 0%, rgba(20, 17, 15, 0) 65%);
+}
+
 /* Refined thin hairline helpers */
 .border-hairline {
   border-color: var(--hairline);
+}
+
+.border-hairline-light {
+  border-color: var(--hairline-light);
 }
