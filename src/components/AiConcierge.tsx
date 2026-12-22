@@ -81,8 +81,8 @@ export default function AiConcierge({ onAction, hasStickyBar = false }: AiConcie
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open AI Maître D' Concierge"
-        className={`fixed right-5 z-40 flex items-center gap-2.5 border border-[#1C1917] bg-[#1C1917] px-4 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#FAF7F2] shadow-lg transition-all duration-300 hover:bg-[#A34828] hover:border-[#A34828] cursor-pointer ${
-          hasStickyBar ? "bottom-20 sm:bottom-20" : "bottom-5"
+        className={`fixed right-3.5 z-40 flex items-center gap-2 border border-[#1C1917] bg-[#1C1917]/95 px-3 py-2 text-[10px] font-medium tracking-[0.14em] uppercase text-[#FAF7F2] shadow-md transition-all duration-300 hover:bg-[#A34828] hover:border-[#A34828] cursor-pointer ${
+          hasStickyBar ? "bottom-16 sm:bottom-16" : "bottom-3.5"
         }`}
       >
         <Sparkles className="h-3.5 w-3.5 text-[#E8C59B]" />

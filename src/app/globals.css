@@ -21,7 +21,6 @@ html {
   scroll-behavior: smooth;
   background-color: var(--paper);
   color: var(--ink);
-  overflow-x: clip;
 }
 
 body {
