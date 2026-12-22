@@ -673,12 +673,12 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
   return (
     <div className="border border-[#F6F0E6]/15 bg-[#121613] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
       {/* Top Exhibition Header & Zone Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F6F0E6]/12 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F6F0E6]/12 px-4 py-3">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4724E]">
             Interactive 3D Architectural Maquette
           </p>
-          <p className="mt-0.5 font-serif text-xl text-[#F6F0E6]">
+          <p className="font-serif text-lg text-[#F6F0E6] leading-tight">
             Select a dining room to inspect its lighting &amp; seating
           </p>
         </div>

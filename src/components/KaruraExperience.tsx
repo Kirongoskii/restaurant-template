@@ -328,7 +328,7 @@ export default function KaruraExperience() {
         ].join(" ")}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <a href="#" className="flex flex-col">
+          <a href="#" className="flex shrink-0 flex-col whitespace-nowrap">
             <span className="font-serif text-2xl font-medium tracking-tight text-[#F6F0E6] leading-none">
               Karura Table
             </span>
@@ -337,7 +337,7 @@ export default function KaruraExperience() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F6F0E6]/80 md:flex">
+          <nav className="hidden items-center gap-4 lg:gap-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F6F0E6]/82 whitespace-nowrap md:flex">
             <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
               The Hearth
             </a>
@@ -355,7 +355,7 @@ export default function KaruraExperience() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setConciergeOpen(true)}
@@ -590,7 +590,8 @@ export default function KaruraExperience() {
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/85 via-[#14110F]/15 to-transparent" />
-                    <span className="pointer-events-none absolute top-4 left-5 font-serif text-6xl italic leading-none text-[#F6F0E6]/90 drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] sm:text-7xl">
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/25 to-transparent" />
+                    <span className="pointer-events-none absolute top-3.5 left-5 font-serif text-6xl italic leading-none text-[#F6F0E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] sm:text-7xl">
                       01
                     </span>
                     <span className="absolute top-5 right-5 border border-[#F6F0E6]/22 bg-[#14110F]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E8C59B] backdrop-blur-xs">
@@ -675,7 +676,8 @@ export default function KaruraExperience() {
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/80 via-transparent to-transparent" />
-                        <span className="pointer-events-none absolute top-3 left-4 font-serif text-5xl italic leading-none text-[#F6F0E6]/90 drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
+                        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/25 to-transparent" />
+                        <span className="pointer-events-none absolute top-2.5 left-4 font-serif text-5xl italic leading-none text-[#F6F0E6] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
                           {numeral}
                         </span>
 
