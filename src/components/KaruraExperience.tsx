@@ -327,7 +327,7 @@ export default function KaruraExperience() {
             : "border-b border-[#F6F0E6]/10 bg-gradient-to-b from-[#14110F]/80 via-[#14110F]/35 to-transparent",
         ].join(" ")}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <a href="#" className="flex shrink-0 flex-col whitespace-nowrap">
             <span className="font-serif text-2xl font-medium tracking-tight text-[#F6F0E6] leading-none">
               Karura Table
@@ -337,7 +337,7 @@ export default function KaruraExperience() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-4 lg:gap-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F6F0E6]/82 whitespace-nowrap md:flex">
+          <nav className="hidden items-center gap-3.5 xl:gap-6 text-[10px] xl:text-[11px] font-medium uppercase tracking-[0.11em] xl:tracking-[0.15em] text-[#F6F0E6]/82 whitespace-nowrap lg:flex">
             <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
               The Hearth
             </a>
