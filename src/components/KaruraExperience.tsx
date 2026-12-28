@@ -1366,6 +1366,12 @@ export default function KaruraExperience() {
                 <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">
                   Private Dining
                 </a>
+                <Link href="/table/4" className="hover:text-[#D4724E] transition-colors">
+                  Table QR Menu
+                </Link>
+                <Link href="/kitchen" className="hover:text-[#D4724E] transition-colors">
+                  Kitchen Board
+                </Link>
                 <Link href="/admin" className="hover:text-[#D4724E] transition-colors">
                   Staff login
                 </Link>
