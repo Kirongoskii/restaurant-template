@@ -20,8 +20,8 @@
 
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+  --font-sans: var(--font-jakarta), Georgia, serif;
+  --font-mono: var(--font-mono-code), system-ui, sans-serif;
 }
 
 html {
@@ -143,3 +143,5 @@ body {
 .border-hairline-light {
   border-color: var(--hairline-light);
 }
+
+button, input, select, textarea, label, nav a { font-family: var(--font-mono); }

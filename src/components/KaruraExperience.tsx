@@ -19,7 +19,6 @@ import {
   Flame,
   Coffee,
   Utensils,
-  Sparkles,
 } from "lucide-react";
 import {
   BRAND,
@@ -41,8 +40,8 @@ import EditorialReveal from "@/components/EditorialReveal";
 const DiningRoom3D = dynamic(() => import("@/components/DiningRoom3D"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[480px] items-center justify-center border border-[#F6F0E6]/15 bg-[#121613] font-mono text-xs uppercase tracking-[0.2em] text-[#F6F0E6]/60">
-      Loading 3D Architectural Maquette…
+    <div className="flex h-[480px] items-center justify-center border border-[#F6F0E6]/15 bg-[#121613] font-mono text-[13px] text-[#F6F0E6]/60 font-medium">
+      Loading dining rooms…
     </div>
   ),
 });
@@ -303,16 +302,6 @@ export default function KaruraExperience() {
     }
   };
 
-  const marqueeItems = [
-    "Tonight Over Acacia Embers · 12-Hour Short Rib",
-    "Karen Morning Harvest · Organic Kitchen Garden",
-    "Weekly Roasted Nyeri AA Pour-Over",
-    "Lamu Day-Boat Octopus & Tiger Prawns",
-    "Karen & Lang'ata Delivery · 30–45 min",
-    "Westlands & Kilimani · 45–60 min",
-    "Private Chef's Table · 8–14 Guests",
-  ];
-
   const heroDish = featuredDishes[0];
   const secondaryDishes = featuredDishes.slice(1, 3);
 
@@ -332,44 +321,24 @@ export default function KaruraExperience() {
             <span className="font-serif text-2xl font-medium tracking-tight text-[#F6F0E6] leading-none">
               Karura Table
             </span>
-            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.24em] text-[#C9A16B]">
+            <span className="mt-1 font-mono text-[13px] text-[#C9A16B] font-medium">
               Karen · Nairobi
             </span>
           </a>
 
-          <nav className="hidden items-center gap-3.5 xl:gap-6 text-[10px] xl:text-[11px] font-medium uppercase tracking-[0.11em] xl:tracking-[0.15em] text-[#F6F0E6]/82 whitespace-nowrap lg:flex">
-            <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
-              The Hearth
-            </a>
-            <a href="#menu" className="hover:text-[#D4724E] transition-colors">
-              Menu &amp; Order
-            </a>
-            <a href="#reserve" className="hover:text-[#D4724E] transition-colors">
-              3D Rooms
-            </a>
-            <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">
-              Private Dining
-            </a>
-            <Link href="/admin" className="hover:text-[#D4724E] transition-colors">
-              Ops Desk
-            </Link>
+          <nav className="hidden items-center gap-6 text-[14px] font-medium text-[#F6F0E6]/85 whitespace-nowrap lg:flex">
+            <a href="#menu" className="hover:text-[#D4724E] transition-colors">Menu</a>
+            <a href="#reserve" className="hover:text-[#D4724E] transition-colors">Dining rooms</a>
+            <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">Private dining</a>
+            <button type="button" onClick={() => setConciergeOpen(true)} className="hover:text-[#D4724E] transition-colors cursor-pointer">Ask us</button>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               type="button"
-              onClick={() => setConciergeOpen(true)}
-              aria-label="Open Maître D' AI Concierge"
-              className="flex items-center gap-1.5 border border-[#F6F0E6]/22 bg-[#14110F]/55 px-2.5 sm:px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#F6F0E6] backdrop-blur-xs hover:border-[#D4724E] hover:text-[#E8C59B] transition-colors cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#D4724E]" />
-              <span className="hidden sm:inline">Maître D&apos;</span>
-            </button>
-            <button
-              type="button"
               onClick={() => setBagOpen(true)}
               aria-label="Open takeaway bag"
-              className="relative flex items-center gap-1.5 border border-[#F6F0E6]/22 bg-[#14110F]/55 px-2.5 sm:px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#F6F0E6] backdrop-blur-xs hover:border-[#D4724E] transition-colors cursor-pointer"
+              className="relative flex items-center gap-1.5 border border-[#F6F0E6]/22 bg-[#14110F]/55 px-2.5 sm:px-3 py-2 text-[13px] font-medium text-[#F6F0E6] backdrop-blur-xs hover:border-[#D4724E] transition-colors cursor-pointer"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-[#C9A16B]" />
               <span className="hidden sm:inline">Bag</span>
@@ -377,7 +346,7 @@ export default function KaruraExperience() {
             </button>
             <a
               href="#reserve"
-              className="hidden bg-[#D4724E] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460] transition-colors sm:inline-block"
+              className="hidden bg-[#D4724E] font-mono px-4 py-2 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] transition-colors sm:inline-block"
             >
               Reserve
             </a>
@@ -385,7 +354,7 @@ export default function KaruraExperience() {
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center border border-[#F6F0E6]/25 text-[#F6F0E6] md:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center border border-[#F6F0E6]/25 text-[#F6F0E6] lg:hidden cursor-pointer"
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
             </button>
@@ -393,32 +362,20 @@ export default function KaruraExperience() {
         </div>
 
         {mobileNavOpen && (
-          <div className="border-t border-[#F6F0E6]/12 bg-[#14110F] px-5 py-5 md:hidden">
-            <div className="flex flex-col gap-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#F6F0E6]/85">
-              <a href="#hearth" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
-                The Hearth
-              </a>
-              <a href="#menu" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
-                Menu &amp; Order
-              </a>
-              <a href="#reserve" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
-                3D Dining Rooms &amp; Reserve
-              </a>
-              <a href="#private-dining" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
-                Private Dining
-              </a>
-              <Link href="/admin" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">
-                Kitchen &amp; Ops Desk
-              </Link>
+          <div className="border-t border-[#F6F0E6]/12 bg-[#14110F] px-5 py-5 lg:hidden">
+            <div className="flex flex-col gap-4 text-[15px] font-medium text-[#F6F0E6]/90">
+              <a href="#menu" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">Menu</a>
+              <a href="#reserve" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">Reserve a table</a>
+              <a href="#private-dining" onClick={() => setMobileNavOpen(false)} className="hover:text-[#D4724E]">Private dining</a>
               <button
                 type="button"
                 onClick={() => {
                   setMobileNavOpen(false);
                   setConciergeOpen(true);
                 }}
-                className="flex items-center gap-2 pt-2 text-left text-[#D4724E]"
+                className="text-left text-[#D4724E]"
               >
-                <Sparkles className="h-3.5 w-3.5" /> Ask Maître D&apos; Concierge
+                Ask us a question
               </button>
             </div>
           </div>
@@ -443,24 +400,16 @@ export default function KaruraExperience() {
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-24 pb-6 sm:px-6 sm:pt-28 lg:px-8 lg:pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8 animate-editorial">
-              <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-[#E8C59B]">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#D4724E] animate-ember" />
-                <span>Open Daily · Karen Road, Nairobi</span>
-                <span className="hidden sm:inline text-[#F6F0E6]/35">|</span>
-                <span className="hidden sm:inline text-[#F6F0E6]/70">08:00 – 22:30 EAT</span>
-              </div>
+              <p className="mb-3 font-mono text-[14px] text-[#E8C59B]">Open daily on Karen Road, Nairobi, 08:00 – 22:30</p>
 
               <h1 className="font-serif text-[clamp(2.65rem,6vw,5.65rem)] font-normal leading-[0.94] tracking-[-0.02em] text-[#F6F0E6] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-                Acacia Fire,{" "}
-                <em className="italic font-normal text-[#E8A87C]">Garden Table</em>{" "}
-                &amp; Nyeri Coffee.
+                Wood-fire cooking in a Karen garden.
               </h1>
             </div>
 
             <div className="lg:col-span-4 lg:pb-1.5 animate-editorial-delay-1">
               <p className="max-w-sm text-sm leading-relaxed text-[#F6F0E6]/82 sm:text-[15px]">
-                Seasonal Kenyan produce cooked over live acacia embers in a sunlit Karen garden room.
-                Inspect our three rooms in 3D, reserve your table, or order straight from the pass.
+                Seasonal Kenyan produce cooked over acacia embers, and freshly roasted Nyeri coffee. Book a table or order takeaway.
               </p>
             </div>
           </div>
@@ -472,8 +421,8 @@ export default function KaruraExperience() {
           >
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto] lg:items-center">
               <label className="flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
-                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
-                  <Users className="h-3 w-3" /> Party Size
+                <span className="flex items-center gap-1.5 font-mono text-[13px] text-[#C9A16B] font-medium">
+                  <Users className="h-3 w-3" /> Guests
                 </span>
                 <select
                   aria-label="Hero party size"
@@ -490,7 +439,7 @@ export default function KaruraExperience() {
               </label>
 
               <label className="flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
-                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
+                <span className="flex items-center gap-1.5 font-mono text-[13px] text-[#C9A16B] font-medium">
                   <Calendar className="h-3 w-3" /> Date
                 </span>
                 <input
@@ -503,8 +452,8 @@ export default function KaruraExperience() {
               </label>
 
               <label className="col-span-2 flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 sm:col-span-1 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
-                <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C9A16B]">
-                  <Clock className="h-3 w-3" /> Service
+                <span className="flex items-center gap-1.5 font-mono text-[13px] text-[#C9A16B] font-medium">
+                  <Clock className="h-3 w-3" /> Time
                 </span>
                 <select
                   aria-label="Hero service time"
@@ -522,36 +471,21 @@ export default function KaruraExperience() {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 bg-[#D4724E] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-2 bg-[#D4724E] px-5 py-3 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
               >
-                Reserve Now <ArrowRight className="h-3.5 w-3.5" />
+                Book a table <ArrowRight className="h-3.5 w-3.5" />
               </button>
 
               <a
                 href="#menu"
-                className="flex items-center justify-center gap-2 border border-[#F6F0E6]/28 bg-[#F6F0E6]/5 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F6F0E6] hover:border-[#C9A16B] hover:text-[#E8C59B] transition-colors"
+                className="flex items-center justify-center gap-2 border border-[#F6F0E6]/28 bg-[#F6F0E6]/5 px-4 py-3 text-[13px] font-medium text-[#F6F0E6] hover:border-[#C9A16B] hover:text-[#E8C59B] transition-colors"
               >
-                Order Takeaway
+                Order takeaway
               </a>
             </div>
           </form>
         </div>
       </section>
-
-      {/* ARCHITECTURAL TICKER BAND */}
-      <div className="overflow-hidden border-y border-[#F6F0E6]/12 bg-[#110E0C] py-3 text-[#F6F0E6]">
-        <div className="animate-marquee">
-          {[...marqueeItems, ...marqueeItems].map((text, idx) => (
-            <span
-              key={idx}
-              className="mx-6 inline-flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F6F0E6]/82"
-            >
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#D4724E]" />
-              {text}
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* CHAPTER 01: DARK WOOD-FIRE & SIGNATURE DISHES EDITORIAL SPREAD */}
       <section
@@ -562,12 +496,8 @@ export default function KaruraExperience() {
           <EditorialReveal>
             <div className="flex flex-col justify-between gap-6 border-b border-[#F6F0E6]/12 pb-10 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
-                  Chapter I · From the Acacia Hearth
-                </p>
-                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
-                  Cooked Over Live Embers,{" "}
-                  <em className="italic text-[#E8A87C]">Plated for the Season.</em>
+                <h2 className="font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
+                  Cooked over live embers.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-[#F6F0E6]/70">
@@ -591,10 +521,7 @@ export default function KaruraExperience() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/85 via-[#14110F]/15 to-transparent" />
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/25 to-transparent" />
-                    <span className="pointer-events-none absolute top-3.5 left-5 font-serif text-6xl italic leading-none text-[#F6F0E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] sm:text-7xl">
-                      01
-                    </span>
-                    <span className="absolute top-5 right-5 border border-[#F6F0E6]/22 bg-[#14110F]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E8C59B] backdrop-blur-xs">
+                    <span className="absolute top-5 right-5 border border-[#F6F0E6]/22 bg-[#14110F]/75 px-3 py-1 font-mono text-[13px] text-[#E8C59B] backdrop-blur-xs font-medium">
                       Chef&apos;s Signature
                     </span>
 
@@ -607,7 +534,7 @@ export default function KaruraExperience() {
                             addToBag(heroDish);
                             flashToast(`Added ${heroDish.name} to bag`);
                           }}
-                          className="inline-flex items-center gap-2 bg-[#D4724E] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14110F] shadow-lg hover:bg-[#E08460] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 bg-[#D4724E] px-4 py-2.5 text-[13px] font-semibold text-[#14110F] shadow-lg hover:bg-[#E08460] transition-colors cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" /> Add to Bag
                         </button>
@@ -652,7 +579,7 @@ export default function KaruraExperience() {
                       </p>
                     </div>
                     {heroDish.pairing && (
-                      <p className="mt-5 border-t border-[#F6F0E6]/10 pt-4 font-serif text-base italic text-[#C9A16B]">
+                      <p className="mt-5 border-t border-[#F6F0E6]/10 pt-4 font-serif text-base text-[#C9A16B]">
                         {heroDish.pairing}
                       </p>
                     )}
@@ -665,7 +592,6 @@ export default function KaruraExperience() {
             <div className="flex flex-col gap-8 lg:col-span-5">
               {secondaryDishes.map((dish, idx) => {
                 const qty = getItemQty(dish.id);
-                const numeral = `0${idx + 2}`;
                 return (
                   <EditorialReveal key={dish.id} delayMs={(idx + 1) * 110} className="flex-1 flex">
                     <article className="group relative flex w-full flex-col justify-between border border-[#F6F0E6]/12 bg-[#1B1714] overflow-hidden">
@@ -677,9 +603,6 @@ export default function KaruraExperience() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/80 via-transparent to-transparent" />
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/25 to-transparent" />
-                        <span className="pointer-events-none absolute top-2.5 left-4 font-serif text-5xl italic leading-none text-[#F6F0E6] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-                          {numeral}
-                        </span>
 
                         <div className="absolute right-3.5 bottom-3.5">
                           {qty === 0 ? (
@@ -689,7 +612,7 @@ export default function KaruraExperience() {
                                 addToBag(dish);
                                 flashToast(`Added ${dish.name} to bag`);
                               }}
-                              className="inline-flex items-center gap-1.5 bg-[#F6F0E6] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#D4724E] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 bg-[#F6F0E6] px-3.5 py-2 text-[13px] font-semibold text-[#14110F] hover:bg-[#D4724E] transition-colors cursor-pointer"
                             >
                               <Plus className="h-3 w-3" /> Add
                             </button>
@@ -776,11 +699,8 @@ export default function KaruraExperience() {
           <EditorialReveal>
             <div className="flex flex-col justify-between gap-6 border-b border-[#1C1917]/15 pb-8 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A34828]">
-                  Chapter II · The Printed Menu &amp; Takeaway Pass
-                </p>
-                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.04] tracking-tight text-[#1C1917] sm:text-6xl">
-                  The Kitchen &amp; Coffee Bar
+                <h2 className="font-serif text-4xl font-normal leading-[1.04] tracking-tight text-[#1C1917] sm:text-6xl">
+                  Our menu and coffee bar
                 </h2>
               </div>
 
@@ -788,14 +708,14 @@ export default function KaruraExperience() {
                 <button
                   type="button"
                   onClick={() => setConciergeOpen(true)}
-                  className="inline-flex items-center gap-2 border border-[#1C1917]/20 bg-[#F1EAE0] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 border border-[#1C1917]/20 bg-[#F1EAE0] px-4 py-2.5 text-[13px] font-medium text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#A34828]" /> Ask Wine &amp; Pairing Advice
+                  Ask about pairings
                 </button>
                 <button
                   type="button"
                   onClick={() => setBagOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#1C1917] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#1C1917] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2] hover:bg-[#A34828] transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5 text-[#E8C59B]" />
                   Bag ({bagCount}) · {formatKsh(bagSubtotal)}
@@ -815,7 +735,7 @@ export default function KaruraExperience() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     className={[
-                      "relative px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                      "relative px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer",
                       active
                         ? "bg-[#1C1917] text-[#FAF7F2]"
                         : "text-[#57534E] hover:bg-[#F1EAE0] hover:text-[#1C1917]",
@@ -828,7 +748,7 @@ export default function KaruraExperience() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#78716C]">
+              <span className="font-mono text-[13px] text-[#78716C] font-medium">
                 Filter:
               </span>
               {(["All", "Signature", "GF", "V"] as const).map((tag) => {
@@ -839,7 +759,7 @@ export default function KaruraExperience() {
                     type="button"
                     onClick={() => setDietaryFilter(tag)}
                     className={[
-                      "border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                      "border px-2.5 py-1 font-mono text-[13px] transition-colors cursor-pointer font-medium",
                       active
                         ? "border-[#A34828] bg-[#A34828] text-[#FAF7F2]"
                         : "border-hairline bg-[#FAF7F2] text-[#57534E] hover:border-[#1C1917]",
@@ -881,7 +801,7 @@ export default function KaruraExperience() {
                     </p>
 
                     {item.pairing && (
-                      <p className="mt-2 font-serif text-sm italic text-[#86381D]">
+                      <p className="mt-2 font-serif text-sm text-[#86381D]">
                         {item.pairing}
                       </p>
                     )}
@@ -889,14 +809,14 @@ export default function KaruraExperience() {
 
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78716C]">
+                      <span className="font-mono text-[13px] text-[#78716C] font-medium">
                         {item.category}
                       </span>
                       {item.tags.map((t) => (
                         <span
                           key={t}
                           className={[
-                            "px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em]",
+                            "px-1.5 py-0.5 font-mono text-[13px] font-medium ",
                             t === "Signature"
                               ? "bg-[#A34828]/12 text-[#A34828]"
                               : "bg-[#1C1917]/6 text-[#57534E]",
@@ -914,7 +834,7 @@ export default function KaruraExperience() {
                           addToBag(item);
                           flashToast(`Added ${item.name} to bag`);
                         }}
-                        className="inline-flex items-center gap-1.5 border border-[#1C1917]/25 bg-[#FAF7F2] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#1C1917] hover:border-[#A34828] hover:bg-[#A34828] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 border border-[#1C1917]/25 bg-[#FAF7F2] px-3 py-1.5 text-[13px] font-medium text-[#1C1917] hover:border-[#A34828] hover:bg-[#A34828] hover:text-[#FAF7F2] transition-colors cursor-pointer"
                       >
                         <Plus className="h-3 w-3" /> Add
                       </button>
@@ -956,17 +876,12 @@ export default function KaruraExperience() {
           <EditorialReveal>
             <div className="flex flex-col justify-between gap-6 border-b border-[#F6F0E6]/12 pb-10 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
-                  Chapter III · Interactive 3D Dining Rooms
-                </p>
-                <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
-                  Inspect the Room,{" "}
-                  <em className="italic text-[#E8C59B]">Reserve Your Table.</em>
+                <h2 className="font-serif text-4xl font-normal leading-[1.02] tracking-tight text-[#F6F0E6] sm:text-6xl">
+                  Choose your room and book a table.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-[#F6F0E6]/72">
-                Click any dining room in our architectural maquette — sunlit cedar terrace, open
-                acacia hearth, or candlelit chef&apos;s cellar — and your reservation desk syncs live.
+                Pick the sunlit cedar terrace, the open acacia hearth, or the candlelit chef&apos;s cellar, and we&apos;ll add it to your booking.
               </p>
             </div>
           </EditorialReveal>
@@ -984,7 +899,7 @@ export default function KaruraExperience() {
                   <div className="space-y-5">
                     <div className="flex items-center gap-2.5 text-[#3F523B]">
                       <CheckCircle2 className="h-5 w-5" />
-                      <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                      <span className="font-mono text-[13px] font-medium ">
                         Table Confirmed
                       </span>
                     </div>
@@ -1016,7 +931,7 @@ export default function KaruraExperience() {
                       <button
                         type="button"
                         onClick={() => downloadIcsFile(resReceipt)}
-                        className="flex-1 border border-[#1C1917] bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1C1917] hover:bg-[#F1EAE0] cursor-pointer"
+                        className="flex-1 border border-[#1C1917] bg-[#FAF7F2] px-4 py-2.5 text-[13px] font-medium text-[#1C1917] hover:bg-[#F1EAE0] cursor-pointer"
                       >
                         Add to Calendar (.ics)
                       </button>
@@ -1024,7 +939,7 @@ export default function KaruraExperience() {
                         href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(resReceipt.whatsappText)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#1C1917] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828]"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#1C1917] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2] hover:bg-[#A34828]"
                       >
                         WhatsApp Desk <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -1042,14 +957,14 @@ export default function KaruraExperience() {
                   <form onSubmit={handleReservationSubmit} className="space-y-4">
                     <div className="flex items-baseline justify-between border-b border-hairline pb-4">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
+                        <p className="font-mono text-[13px] text-[#A34828] font-medium">
                           Instant Table Desk
                         </p>
                         <h3 className="mt-1 font-serif text-2xl text-[#1C1917]">
                           {selectedZone}
                         </h3>
                       </div>
-                      <span className="border border-[#A34828]/30 bg-[#A34828]/8 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A34828]">
+                      <span className="border border-[#A34828]/30 bg-[#A34828]/8 px-2.5 py-1 font-mono text-[13px] text-[#A34828] font-medium">
                         Live Sync
                       </span>
                     </div>
@@ -1062,7 +977,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
-                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="flex items-center gap-1 font-mono text-[13px] text-[#57534E] font-medium">
                           <Calendar className="h-3 w-3 text-[#A34828]" /> Date *
                         </span>
                         <input
@@ -1075,7 +990,7 @@ export default function KaruraExperience() {
                       </label>
 
                       <label className="block">
-                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="flex items-center gap-1 font-mono text-[13px] text-[#57534E] font-medium">
                           <Clock className="h-3 w-3 text-[#A34828]" /> Time *
                         </span>
                         <select
@@ -1094,7 +1009,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
-                        <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="flex items-center gap-1 font-mono text-[13px] text-[#57534E] font-medium">
                           <Users className="h-3 w-3 text-[#A34828]" /> Guests *
                         </span>
                         <select
@@ -1111,7 +1026,7 @@ export default function KaruraExperience() {
                       </label>
 
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="font-mono text-[13px] text-[#57534E] font-medium">
                           Occasion
                         </span>
                         <input
@@ -1126,7 +1041,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="font-mono text-[13px] text-[#57534E] font-medium">
                           Full Name *
                         </span>
                         <input
@@ -1140,7 +1055,7 @@ export default function KaruraExperience() {
                       </label>
 
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="font-mono text-[13px] text-[#57534E] font-medium">
                           Phone / WhatsApp *
                         </span>
                         <input
@@ -1156,7 +1071,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="font-mono text-[13px] text-[#57534E] font-medium">
                           Email (Optional)
                         </span>
                         <input
@@ -1169,7 +1084,7 @@ export default function KaruraExperience() {
                       </label>
 
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                        <span className="font-mono text-[13px] text-[#57534E] font-medium">
                           Dietary / Notes
                         </span>
                         <input
@@ -1185,7 +1100,7 @@ export default function KaruraExperience() {
                     <button
                       type="submit"
                       disabled={resSubmitting}
-                      className="mt-2 w-full bg-[#1C1917] py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
+                      className="mt-2 w-full bg-[#1C1917] py-3.5 text-[13px] font-semibold text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
                     >
                       {resSubmitting
                         ? "Confirming Table…"
@@ -1218,12 +1133,8 @@ export default function KaruraExperience() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             {/* Editorial Copy & Packages */}
             <EditorialReveal className="lg:col-span-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4724E]">
-                Chapter IV · Private Dining &amp; Celebrations
-              </p>
-              <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.03] text-[#F6F0E6] sm:text-6xl">
-                Candlelit Gatherings &amp;{" "}
-                <em className="italic text-[#E8C59B]">The Chef&apos;s Table.</em>
+              <h2 className="font-serif text-4xl font-normal leading-[1.03] text-[#F6F0E6] sm:text-6xl">
+                Private dining and the chef&apos;s table.
               </h2>
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#F6F0E6]/78 sm:text-base">
                 Host executive dinners, intimate milestone celebrations, or full garden buyouts
@@ -1265,26 +1176,26 @@ export default function KaruraExperience() {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-[#E8C59B]">
                       <CheckCircle2 className="h-5 w-5" />
-                      <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                      <span className="font-mono text-[13px] font-medium ">
                         Enquiry Logged · {privReceipt.code}
                       </span>
                     </div>
                     <h3 className="font-serif text-3xl text-[#F6F0E6]">
-                      Our Events Maître D&apos; will respond within 2 hours.
+                      Our events team will respond within 2 hours.
                     </h3>
                     <div className="flex flex-wrap gap-3 pt-2">
                       <a
                         href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(privReceipt.whatsappText)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#D4724E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#14110F] hover:bg-[#E08460]"
+                        className="inline-flex items-center gap-2 bg-[#D4724E] px-5 py-3 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460]"
                       >
                         Message Events Desk <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                       <button
                         type="button"
                         onClick={() => setPrivReceipt(null)}
-                        className="border border-[#F6F0E6]/25 px-4 py-3 text-xs uppercase tracking-[0.14em] text-[#F6F0E6] hover:border-[#E8C59B] cursor-pointer"
+                        className="border border-[#F6F0E6]/25 px-4 py-3 text-[13px] text-[#F6F0E6] hover:border-[#E8C59B] cursor-pointer font-medium"
                       >
                         New Enquiry
                       </button>
@@ -1293,7 +1204,7 @@ export default function KaruraExperience() {
                 ) : (
                   <form onSubmit={handlePrivateSubmit} className="space-y-4">
                     <div className="border-b border-[#F6F0E6]/14 pb-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4724E]">
+                      <p className="font-mono text-[13px] text-[#D4724E] font-medium">
                         Private Events Desk
                       </p>
                       <h3 className="mt-1 font-serif text-2xl text-[#F6F0E6]">
@@ -1309,7 +1220,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                           Host Name *
                         </span>
                         <input
@@ -1322,7 +1233,7 @@ export default function KaruraExperience() {
                         />
                       </label>
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                           Phone / WhatsApp *
                         </span>
                         <input
@@ -1338,7 +1249,7 @@ export default function KaruraExperience() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                           Preferred Date *
                         </span>
                         <input
@@ -1350,7 +1261,7 @@ export default function KaruraExperience() {
                         />
                       </label>
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                        <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                           Guest Count *
                         </span>
                         <input
@@ -1366,7 +1277,7 @@ export default function KaruraExperience() {
                     </div>
 
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                      <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                         Email (Optional)
                       </span>
                       <input
@@ -1379,7 +1290,7 @@ export default function KaruraExperience() {
                     </label>
 
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A16B]">
+                      <span className="font-mono text-[13px] text-[#C9A16B] font-medium">
                         Menu Preferences / Event Notes
                       </span>
                       <textarea
@@ -1394,7 +1305,7 @@ export default function KaruraExperience() {
                     <button
                       type="submit"
                       disabled={privSubmitting}
-                      className="w-full bg-[#D4724E] py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#14110F] hover:bg-[#E08460] disabled:opacity-50 transition-colors cursor-pointer"
+                      className="w-full bg-[#D4724E] py-3.5 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] disabled:opacity-50 transition-colors cursor-pointer"
                     >
                       {privSubmitting ? "Sending Proposal Request…" : "Send Private Dining Enquiry"}
                     </button>
@@ -1425,8 +1336,8 @@ export default function KaruraExperience() {
             </div>
 
             <div className="md:col-span-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4724E]">
-                Service Hours
+              <p className="font-mono text-[13px] text-[#D4724E] font-medium">
+                Opening hours
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#F6F0E6]/75">
                 {BRAND.hours.map((h) => (
@@ -1439,31 +1350,31 @@ export default function KaruraExperience() {
             </div>
 
             <div className="md:col-span-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4724E]">
-                Concierge &amp; Direct Links
+              <p className="font-mono text-[13px] text-[#D4724E] font-medium">
+                Explore
               </p>
-              <div className="mt-4 grid grid-cols-2 gap-3 text-xs uppercase tracking-[0.14em] text-[#F6F0E6]/75">
+              <div className="mt-4 grid grid-cols-2 gap-3 text-[13px] text-[#F6F0E6]/75 font-medium">
                 <a href="#hearth" className="hover:text-[#D4724E] transition-colors">
                   The Hearth
                 </a>
                 <a href="#menu" className="hover:text-[#D4724E] transition-colors">
-                  Menu &amp; Takeaway
+                  Menu
                 </a>
                 <a href="#reserve" className="hover:text-[#D4724E] transition-colors">
-                  3D Rooms
+                  Dining rooms
                 </a>
                 <a href="#private-dining" className="hover:text-[#D4724E] transition-colors">
                   Private Dining
                 </a>
                 <Link href="/admin" className="hover:text-[#D4724E] transition-colors">
-                  Ops Dashboard
+                  Staff login
                 </Link>
                 <button
                   type="button"
                   onClick={() => setConciergeOpen(true)}
                   className="text-left text-[#E8C59B] hover:text-[#D4724E] transition-colors cursor-pointer"
                 >
-                  Ask Maître D&apos;
+                  Ask us
                 </button>
               </div>
               <p className="mt-6 font-mono text-xs text-[#F6F0E6]/50">
@@ -1504,7 +1415,7 @@ export default function KaruraExperience() {
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="bg-[#D4724E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
+              className="bg-[#D4724E] px-4 py-2 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
             >
               Checkout
             </button>

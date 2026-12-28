@@ -675,25 +675,22 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
       {/* Top Exhibition Header & Zone Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F6F0E6]/12 px-4 py-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4724E]">
-            Interactive 3D Architectural Maquette
-          </p>
           <p className="font-serif text-lg text-[#F6F0E6] leading-tight">
-            Select a dining room to inspect its lighting &amp; seating
+            Choose a dining room
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F0E6]/55">
+          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[13px] text-[#F6F0E6]/55 font-medium">
             <Move3d className="h-3.5 w-3.5 text-[#C9A16B]" />
-            Drag to orbit
+            Drag to look around
           </span>
           <button
             type="button"
             onClick={toggleOverview}
-            className="inline-flex items-center gap-1.5 border border-[#F6F0E6]/20 bg-[#1B221D] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F0E6] hover:border-[#D4724E] hover:text-[#E8C59B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#F6F0E6]/20 bg-[#1B221D] px-3 py-1.5 font-mono text-[13px] text-[#F6F0E6] hover:border-[#D4724E] hover:text-[#E8C59B] transition-colors cursor-pointer font-medium"
           >
             <RotateCcw className="h-3 w-3 text-[#D4724E]" />
-            {isOverview ? "Focus Room" : "Full Overview"}
+            {isOverview ? "Show this room" : "Show all rooms"}
           </button>
         </div>
       </div>
@@ -715,7 +712,6 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
                   : "text-[#F6F0E6]/70 hover:bg-[#1E251F] hover:text-[#F6F0E6]",
               ].join(" ")}
             >
-              <span className="font-mono text-[10px] opacity-75">0{idx + 1}</span>
               <span className="sm:hidden">{SHORT_LABELS[z.id]}</span>
               <span className="hidden sm:inline">{z.id}</span>
             </button>
@@ -728,17 +724,17 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
         <div
           ref={mountRef}
           className="h-full w-full"
-          aria-label="Interactive 3D dining room architectural maquette"
+          aria-label="Dining room map"
         />
 
         {hoveredZone && hoveredZone !== selectedZone && (
-          <div className="pointer-events-none absolute top-3.5 left-3.5 border border-[#F6F0E6]/20 bg-[#14110F]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F0E6] backdrop-blur-xs">
-            Click to focus · {hoveredZone}
+          <div className="pointer-events-none absolute top-3.5 left-3.5 border border-[#F6F0E6]/20 bg-[#14110F]/90 px-3 py-1.5 font-mono text-[13px] text-[#F6F0E6] backdrop-blur-xs font-medium">
+            Select {hoveredZone}
           </div>
         )}
 
-        <div className="pointer-events-none absolute right-3.5 bottom-3.5 border border-[#F6F0E6]/15 bg-[#14110F]/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A16B] backdrop-blur-xs">
-          Active · {activeZoneMeta.id}
+        <div className="pointer-events-none absolute right-3.5 bottom-3.5 border border-[#F6F0E6]/15 bg-[#14110F]/80 px-3 py-1 font-mono text-[13px] text-[#C9A16B] backdrop-blur-xs font-medium">
+          {activeZoneMeta.id}
         </div>
       </div>
 
@@ -751,8 +747,8 @@ export default function DiningRoom3D({ selectedZone, onSelectZone }: DiningRoom3
         <p className="mt-1.5 text-sm leading-relaxed text-[#F6F0E6]/72">
           {activeZoneMeta.ambiance}
         </p>
-        <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4724E]">
-          Best for · {activeZoneMeta.bestFor}
+        <p className="mt-2.5 font-mono text-[13px] text-[#D4724E] font-medium">
+          Best for {activeZoneMeta.bestFor}
         </p>
       </div>
     </div>

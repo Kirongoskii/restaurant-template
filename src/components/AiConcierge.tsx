@@ -29,7 +29,7 @@ export default function AiConcierge({ open, onOpenChange, onAction, hasStickyBar
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      text: "Karibu to Karura Table. I'm your Maître D' — ask me for wood-fire dish pairings, dietary accommodations, Nairobi delivery times, or let me pre-fill your table on our room map.",
+      text: "Karibu to Karura Table. Ask me about our dishes, dietary needs, delivery times, or booking a table.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -101,14 +101,14 @@ export default function AiConcierge({ open, onOpenChange, onAction, hasStickyBar
         <button
           type="button"
           onClick={() => onOpenChange(true)}
-          aria-label="Open Maître D' AI Concierge"
+          aria-label="Ask Karura Table"
           className={[
-            "fixed left-4 z-40 flex items-center gap-2 border border-[#FAF7F2]/15 bg-[#1C1917] px-3.5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] shadow-lg hover:bg-[#A34828] transition-all cursor-pointer",
+            "fixed left-4 z-40 flex items-center gap-2 border border-[#FAF7F2]/15 bg-[#1C1917] px-3.5 py-2.5 text-[13px] font-medium text-[#FAF7F2] shadow-lg hover:bg-[#A34828] transition-all cursor-pointer",
             hasStickyBar ? "bottom-18" : "bottom-5",
           ].join(" ")}
         >
           <Sparkles className="h-3.5 w-3.5 text-[#E8C59B]" />
-          <span>Maître D&apos;</span>
+          <span>Ask us</span>
         </button>
       )}
 
@@ -123,17 +123,17 @@ export default function AiConcierge({ open, onOpenChange, onAction, hasStickyBar
           <div className="flex h-full w-full max-w-md flex-col bg-[#FAF7F2] text-[#1C1917] shadow-2xl border-l border-hairline">
             <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828]">
-                  Karura Table · AI Concierge
+                <p className="font-mono text-[13px] text-[#A34828] font-medium">
+                  Karura Table
                 </p>
                 <h3 className="font-serif text-xl font-medium text-[#1C1917]">
-                  Maître D&apos; Desk
+                  Ask us
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                aria-label="Close Maître D' Concierge"
+                aria-label="Close chat"
                 className="flex h-9 w-9 items-center justify-center border border-hairline text-[#57534E] hover:border-[#1C1917] hover:text-[#1C1917] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -168,7 +168,7 @@ export default function AiConcierge({ open, onOpenChange, onAction, hasStickyBar
                             if (act.type !== "add_to_bag") onOpenChange(false);
                           }}
                           className={[
-                            "inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors cursor-pointer",
+                            "inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[13px] transition-colors cursor-pointer font-medium",
                             aIdx === 0
                               ? "border border-[#A34828] bg-[#A34828] text-[#FAF7F2] hover:bg-[#86381D]"
                               : "border border-[#A34828]/50 bg-[#FAF7F2] text-[#A34828] hover:bg-[#A34828] hover:text-[#FAF7F2]",
@@ -199,7 +199,7 @@ export default function AiConcierge({ open, onOpenChange, onAction, hasStickyBar
               <button
                 type="button"
                 onClick={() => setShowSuggestions((s) => !s)}
-                className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+                className="flex w-full items-center justify-between font-mono text-[13px] text-[#57534E] hover:text-[#1C1917] cursor-pointer font-medium"
               >
                 <span>Quick questions</span>
                 {showSuggestions ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronUp className="h-3.5 w-3.5" />}

@@ -185,7 +185,7 @@ export default function AdminOpsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start sm:gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 border border-hairline bg-[#F1EAE0] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] transition-colors"
+              className="inline-flex items-center gap-1.5 border border-hairline bg-[#F1EAE0] px-3 py-1.5 font-mono text-[13px] text-[#1C1917] hover:border-[#A34828] transition-colors font-medium"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Storefront
@@ -193,17 +193,17 @@ export default function AdminOpsPage() {
             <button
               type="button"
               onClick={() => void loadData()}
-              className="inline-flex sm:hidden items-center gap-1.5 border border-hairline px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer"
+              className="inline-flex sm:hidden items-center gap-1.5 border border-hairline px-3 py-1.5 font-mono text-[13px] text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer font-medium"
             >
               <RefreshCw className={"h-3.5 w-3.5 " + (loading ? "animate-spin" : "")} />
               Refresh
             </button>
             <div>
               <h1 className="font-serif text-xl sm:text-2xl text-[#1C1917] leading-tight">
-                Karura Table · Kitchen &amp; Floor Ops
+                Karura Table · Kitchen and floor
               </h1>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
-                Live Operations · Supabase Postgres + n8n Intake
+              <p className="font-mono text-[13px] text-[#57534E] font-medium">
+                Live orders and bookings
               </p>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function AdminOpsPage() {
           <button
             type="button"
             onClick={() => void loadData()}
-            className="hidden sm:inline-flex items-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[13px] text-[#1C1917] hover:border-[#A34828] transition-colors cursor-pointer font-medium"
           >
             <RefreshCw className={"h-3.5 w-3.5 " + (loading ? "animate-spin" : "")} />
             Refresh
@@ -232,28 +232,28 @@ export default function AdminOpsPage() {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <div className="border border-hairline bg-[#F1EAE0]/50 p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#A34828]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em]">Reservations</span>
+              <span className="font-mono text-[13px] font-medium ">Reservations</span>
               <Calendar className="h-4 w-4" />
             </div>
             <p className="mt-2 font-mono text-2xl sm:text-3xl font-medium">{kpis.totalReservations}</p>
           </div>
           <div className="border border-hairline bg-[#F1EAE0]/50 p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#3F523B]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em]">Today&apos;s Covers</span>
+              <span className="font-mono text-[13px] font-medium ">Today&apos;s Covers</span>
               <Users className="h-4 w-4" />
             </div>
             <p className="mt-2 font-mono text-2xl sm:text-3xl font-medium">{kpis.todaysCovers}</p>
           </div>
           <div className="border border-hairline bg-[#F1EAE0]/50 p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#A34828]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em]">Active Orders</span>
+              <span className="font-mono text-[13px] font-medium ">Active Orders</span>
               <ShoppingBag className="h-4 w-4" />
             </div>
             <p className="mt-2 font-mono text-2xl sm:text-3xl font-medium">{kpis.activeOrders}</p>
           </div>
           <div className="border border-hairline bg-[#F1EAE0]/50 p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#1C1917]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em]">Takeaway Rev</span>
+              <span className="font-mono text-[13px] font-medium ">Takeaway Rev</span>
               <Wallet className="h-4 w-4" />
             </div>
             <p className="mt-2 font-mono text-xl sm:text-3xl font-medium">{formatKsh(kpis.totalRevenue)}</p>
@@ -267,7 +267,7 @@ export default function AdminOpsPage() {
               type="button"
               onClick={() => setTab("reservations")}
               className={[
-                "px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                "px-4 py-2.5 font-mono text-[13px] transition-colors cursor-pointer font-medium",
                 tab === "reservations"
                   ? "bg-[#1C1917] text-[#FAF7F2]"
                   : "border border-hairline text-[#57534E] hover:text-[#1C1917]",
@@ -279,7 +279,7 @@ export default function AdminOpsPage() {
               type="button"
               onClick={() => setTab("orders")}
               className={[
-                "px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                "px-4 py-2.5 font-mono text-[13px] transition-colors cursor-pointer font-medium",
                 tab === "orders"
                   ? "bg-[#1C1917] text-[#FAF7F2]"
                   : "border border-hairline text-[#57534E] hover:text-[#1C1917]",
@@ -311,7 +311,7 @@ export default function AdminOpsPage() {
                   showToast("Exported karura-orders.csv");
                 }
               }}
-              className="inline-flex items-center justify-center gap-1.5 border border-hairline bg-[#F1EAE0] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 border border-hairline bg-[#F1EAE0] px-3.5 py-2 font-mono text-[13px] text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer font-medium"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -329,7 +329,7 @@ export default function AdminOpsPage() {
                 type="button"
                 onClick={() => (tab === "reservations" ? setResFilter(s) : setOrderFilter(s))}
                 className={[
-                  "border px-2.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] cursor-pointer",
+                  "border px-2.5 py-1 font-mono text-[13px] sm:text-[13px] cursor-pointer font-medium",
                   active
                     ? "border-[#A34828] bg-[#A34828] text-[#FAF7F2]"
                     : "border-hairline bg-[#FAF7F2] text-[#57534E] hover:border-[#1C1917]",
@@ -388,7 +388,7 @@ export default function AdminOpsPage() {
             {/* Desktop Table */}
             <div className="mt-5 hidden overflow-x-auto border border-hairline md:block">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-hairline bg-[#F1EAE0] font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
+                <thead className="border-b border-hairline bg-[#F1EAE0] font-mono text-[13px] text-[#57534E] font-medium">
                   <tr>
                     <th className="px-4 py-3">Code</th>
                     <th className="px-4 py-3">Guest</th>
@@ -495,7 +495,7 @@ export default function AdminOpsPage() {
             {/* Desktop Table */}
             <div className="mt-5 hidden overflow-x-auto border border-hairline md:block">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-hairline bg-[#F1EAE0] font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
+                <thead className="border-b border-hairline bg-[#F1EAE0] font-mono text-[13px] text-[#57534E] font-medium">
                   <tr>
                     <th className="px-4 py-3">Order</th>
                     <th className="px-4 py-3">Customer</th>
@@ -529,7 +529,7 @@ export default function AdminOpsPage() {
                               <span className="font-mono text-[#A34828]">{it.qty}×</span> {it.name}
                             </p>
                           ))}
-                          {o.notes && <p className="mt-1 italic text-[#57534E]">Note: {o.notes}</p>}
+                          {o.notes && <p className="mt-1 text-[#57534E]">Note: {o.notes}</p>}
                         </td>
                         <td className="px-4 py-3.5 text-xs">
                           <p className="text-[#1C1917]">{o.delivery_zone}</p>

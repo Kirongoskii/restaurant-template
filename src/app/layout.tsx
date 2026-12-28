@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Source_Serif_4, Libre_Franklin } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -10,14 +10,14 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = Libre_Franklin({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono-code",
@@ -27,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Karura Table — Wood-Fire Kitchen, Coffee Bar & Garden Dining in Karen, Nairobi",
   description:
-    "An upscale sunlit wood-fire kitchen, Kenyan AA coffee bar, and indigenous garden dining room on Karen Road, Nairobi. Reserve a table on our 3D dining room map or order takeaway & delivery.",
+    "An upscale sunlit wood-fire kitchen, Kenyan AA coffee bar, and indigenous garden dining room on Karen Road, Nairobi. Choose your dining room and reserve a table or order takeaway & delivery.",
   openGraph: {
     title: "Karura Table — Karen, Nairobi",
     description:

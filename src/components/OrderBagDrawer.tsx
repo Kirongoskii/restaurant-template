@@ -123,7 +123,7 @@ export default function OrderBagDrawer({
           <div className="flex items-center gap-3">
             <ShoppingBag className="h-5 w-5 text-[#A34828]" />
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A34828]">
+              <p className="font-mono text-[13px] text-[#A34828] font-medium">
                 Kitchen Direct
               </p>
               <h3 className="font-serif text-xl sm:text-2xl text-[#1C1917]">Takeaway &amp; Delivery Bag</h3>
@@ -148,7 +148,7 @@ export default function OrderBagDrawer({
             <div className="border border-[#3F523B]/30 bg-[#3F523B]/8 p-6">
               <div className="flex items-center gap-2 text-[#3F523B]">
                 <CheckCircle2 className="h-5 w-5" />
-                <span className="font-mono text-xs uppercase tracking-[0.16em]">
+                <span className="font-mono text-[13px] font-medium ">
                   Order Sent to Kitchen · {receipt.code}
                 </span>
               </div>
@@ -164,7 +164,7 @@ export default function OrderBagDrawer({
                   href={"https://wa.me/" + BRAND.whatsappNumber + "?text=" + encodeURIComponent(receipt.whatsappText)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#3F523B] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2]"
+                  className="inline-flex items-center gap-1.5 bg-[#3F523B] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2]"
                 >
                   Confirm on WhatsApp
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export default function OrderBagDrawer({
                     setReceipt(null);
                     onClose();
                   }}
-                  className="border border-hairline px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#1C1917] cursor-pointer"
+                  className="border border-hairline px-4 py-2.5 text-[13px] text-[#1C1917] cursor-pointer font-medium"
                 >
                   Back to Menu
                 </button>
@@ -190,7 +190,7 @@ export default function OrderBagDrawer({
             </p>
             {onQuickAdd && (
               <div className="mt-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A34828] mb-3">
+                <p className="font-mono text-[13px] text-[#A34828] mb-3 font-medium">
                   Popular from the pass
                 </p>
                 <div className="divide-y divide-hairline border border-hairline bg-[#F1EAE0]/45">
@@ -205,7 +205,7 @@ export default function OrderBagDrawer({
                         onClick={() =>
                           onQuickAdd({ id: dish.id, name: dish.name, priceKsh: dish.priceKsh, qty: 1 })
                         }
-                        className="inline-flex items-center gap-1 border border-[#1C1917] bg-[#1C1917] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#A34828] hover:border-[#A34828] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 border border-[#1C1917] bg-[#1C1917] px-3 py-1.5 font-mono text-[13px] text-[#FAF7F2] hover:bg-[#A34828] hover:border-[#A34828] transition-colors cursor-pointer font-medium"
                       >
                         <Plus className="h-3 w-3" /> Add
                       </button>
@@ -251,7 +251,7 @@ export default function OrderBagDrawer({
 
               {/* Delivery Zone */}
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#57534E] mb-2">
+                <p className="font-mono text-[13px] text-[#57534E] mb-2 font-medium">
                   Nairobi Delivery Zone
                 </p>
                 <div className="space-y-1.5">
@@ -285,7 +285,7 @@ export default function OrderBagDrawer({
               {/* Guest Details */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                  <label className="block font-mono text-[13px] text-[#57534E] mb-1 font-medium">
                     Full Name *
                   </label>
                   <input
@@ -298,7 +298,7 @@ export default function OrderBagDrawer({
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                  <label className="block font-mono text-[13px] text-[#57534E] mb-1 font-medium">
                     Phone / M-Pesa *
                   </label>
                   <input
@@ -314,7 +314,7 @@ export default function OrderBagDrawer({
 
               {selectedZone.id !== "pickup" && (
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                  <label className="block font-mono text-[13px] text-[#57534E] mb-1 font-medium">
                     Delivery Address / Gate Instructions
                   </label>
                   <input
@@ -329,7 +329,7 @@ export default function OrderBagDrawer({
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                  <label className="block font-mono text-[13px] text-[#57534E] mb-1 font-medium">
                     Payment Method
                   </label>
                   <select
@@ -343,7 +343,7 @@ export default function OrderBagDrawer({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E] mb-1">
+                  <label className="block font-mono text-[13px] text-[#57534E] mb-1 font-medium">
                     Kitchen Notes
                   </label>
                   <input
@@ -372,7 +372,7 @@ export default function OrderBagDrawer({
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2.5 w-full bg-[#1C1917] py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
+                className="mt-2.5 w-full bg-[#1C1917] py-3 text-[13px] font-medium text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? "Sending to Kitchen…" : "Place Order · " + formatKsh(total)}
               </button>
