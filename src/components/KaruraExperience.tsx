@@ -402,8 +402,8 @@ export default function KaruraExperience() {
             <div className="lg:col-span-8 animate-editorial">
               <p className="mb-3 font-mono text-[14px] text-[#E8C59B]">Open daily on Karen Road, Nairobi, 08:00 – 22:30</p>
 
-              <h1 className="font-serif text-[clamp(2.65rem,6vw,5.65rem)] font-normal leading-[0.94] tracking-[-0.02em] text-[#F6F0E6] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-                Wood-fire cooking in a Karen garden.
+              <h1 className="font-serif text-[clamp(2.65rem,5.6vw,5.25rem)] font-normal leading-[0.96] tracking-[-0.02em] text-[#F6F0E6] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+                Wood-fire cooking and Nyeri coffee in a Karen garden.
               </h1>
             </div>
 
@@ -419,7 +419,7 @@ export default function KaruraExperience() {
             onSubmit={handleHeroReserve}
             className="mt-6 animate-editorial-delay-2 border border-[#F6F0E6]/18 bg-[#14110F]/84 p-3 backdrop-blur-md shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] sm:p-3.5"
           >
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto] lg:items-center">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-center">
               <label className="flex flex-col border-b border-[#F6F0E6]/14 pb-1.5 lg:border-b-0 lg:border-r lg:pr-3 lg:pb-0">
                 <span className="flex items-center gap-1.5 font-mono text-[13px] text-[#C9A16B] font-medium">
                   <Users className="h-3 w-3" /> Guests
@@ -471,17 +471,10 @@ export default function KaruraExperience() {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 bg-[#D4724E] px-5 py-3 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer"
+                className="col-span-2 flex items-center justify-center gap-2 bg-[#D4724E] px-6 py-3 text-[13px] font-semibold text-[#14110F] hover:bg-[#E08460] transition-colors cursor-pointer sm:col-span-3 lg:col-span-1"
               >
                 Book a table <ArrowRight className="h-3.5 w-3.5" />
               </button>
-
-              <a
-                href="#menu"
-                className="flex items-center justify-center gap-2 border border-[#F6F0E6]/28 bg-[#F6F0E6]/5 px-4 py-3 text-[13px] font-medium text-[#F6F0E6] hover:border-[#C9A16B] hover:text-[#E8C59B] transition-colors"
-              >
-                Order takeaway
-              </a>
             </div>
           </form>
         </div>
@@ -782,7 +775,7 @@ export default function KaruraExperience() {
                   key={item.id}
                   className={[
                     "group relative flex flex-col justify-between border-b border-[#1C1917]/12 bg-[#FAF7F2] py-5 transition-all duration-200 hover:bg-[#F4EDE3]/65 sm:px-4",
-                    isSig ? "border-l-2 border-l-[#A34828] pl-4" : "pl-2",
+                    isSig ? "bg-[#F6F0E6]/70 px-4" : "px-2",
                   ].join(" ")}
                 >
                   <div>

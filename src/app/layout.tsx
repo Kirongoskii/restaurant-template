@@ -25,7 +25,7 @@ const jetbrains = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  title: "Karura Table — Wood-Fire Kitchen, Coffee Bar & Garden Dining in Karen, Nairobi",
+  title: "Wood-fire dining & coffee in Karen, Nairobi | Karura Table",
   description:
     "An upscale sunlit wood-fire kitchen, Kenyan AA coffee bar, and indigenous garden dining room on Karen Road, Nairobi. Choose your dining room and reserve a table or order takeaway & delivery.",
   openGraph: {

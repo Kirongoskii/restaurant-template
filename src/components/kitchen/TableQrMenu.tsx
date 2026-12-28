@@ -261,7 +261,7 @@ export function TableQrMenu({ tableNumber }: { tableNumber: number }) {
               {BRAND.name}
             </Link>
             <div className="mt-0.5 flex items-center gap-2 text-xs text-[#C9A16B]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              
               <span>Table {String(tableNumber).padStart(2, "0")} · Live QR Dining</span>
             </div>
           </div>
@@ -393,7 +393,7 @@ export function TableQrMenu({ tableNumber }: { tableNumber: number }) {
                           {item.tags.map((tag) => (
                             <span
                               key={tag}
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide ${
+                              className={`rounded px-2 py-0.5 text-xs font-medium ${
                                 tag === "Signature"
                                   ? "bg-[#A34828]/12 text-[#A34828]"
                                   : "bg-[#F1EAE0] text-[#57534E]"
@@ -408,7 +408,7 @@ export function TableQrMenu({ tableNumber }: { tableNumber: number }) {
                         </p>
                         {item.pairing && (
                           <p className="mt-1.5 text-[11px] italic text-[#8B642A]">
-                            Pairs well with: {item.pairing}
+                            {item.pairing}
                           </p>
                         )}
                       </div>

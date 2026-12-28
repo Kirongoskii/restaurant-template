@@ -306,9 +306,8 @@ export function KitchenBoard() {
                 <h1 className="font-serif text-xl font-semibold tracking-wide">
                   {BRAND.name} · Live Kitchen Board
                 </h1>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live
+                <span className="rounded bg-emerald-950 px-2 py-0.5 text-xs font-medium text-emerald-300 border border-emerald-700/60">
+                  Auto-sync on
                 </span>
               </div>
               <p className="text-xs text-[#F6F0E6]/55">
