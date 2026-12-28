@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -216,8 +216,39 @@ export default function KaruraExperience() {
     }
   };
 
+  const resStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateResStep1 = (): boolean => {
+    const container = resStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceResStep = () => {
+    if (validateResStep1()) setResStep(2);
+  };
+
   const handleReservationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (resStep === 1) {
+      advanceResStep();
+      return;
+    }
+    if (!validateResStep1()) {
+      setResStep(1);
+      setTimeout(() => validateResStep1(), 0);
+      return;
+    }
     setResError(null);
     setResSubmitting(true);
 
@@ -892,14 +923,14 @@ export default function KaruraExperience() {
               <div className="border-t-4 border-t-[#D4724E] bg-[#FAF7F2] p-6 text-[#1C1917] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)] sm:p-8">
                 {resReceipt ? (
                   <div className="space-y-5">
-                    <div className="flex items-center gap-2.5 text-[#3F523B]">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="font-mono text-[13px] font-medium ">
+                    <div className="inline-flex items-center gap-2 bg-[#3F523B]/12 px-3 py-1.5 text-[#3F523B]">
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span className="font-mono text-[12.5px] font-semibold">
                         Table Confirmed
                       </span>
                     </div>
                     <h3 className="font-serif text-3xl text-[#1C1917]">
-                      We look forward to welcoming you.
+                      Your table is held. We look forward to welcoming you.
                     </h3>
                     <div className="border border-hairline bg-[#F1EAE0]/70 p-4 font-mono text-xs space-y-1.5">
                       <div className="flex justify-between">
@@ -922,11 +953,16 @@ export default function KaruraExperience() {
                       </div>
                     </div>
 
+                    <div className="border border-hairline bg-[#FAF7F2] p-3.5 text-xs leading-relaxed text-[#57534E]">
+                      <p className="font-semibold text-[#1C1917]">What happens next</p>
+                      <p className="mt-1">Your table is logged under reference <strong className="text-[#1C1917]">{resReceipt.code}</strong>. Save the calendar invite below, or message our WhatsApp Desk if your party size or dietary notes change.</p>
+                    </div>
+
                     <div className="flex flex-wrap gap-2.5">
                       <button
                         type="button"
                         onClick={() => downloadIcsFile(resReceipt)}
-                        className="flex-1 border border-[#1C1917] bg-[#FAF7F2] px-4 py-2.5 text-[13px] font-medium text-[#1C1917] hover:bg-[#F1EAE0] cursor-pointer"
+                        className="flex-1 border border-[#1C1917] bg-[#FAF7F2] px-4 py-2.5 text-[13px] font-medium text-[#1C1917] transition-all hover:bg-[#F1EAE0] active:scale-[0.98] cursor-pointer"
                       >
                         Add to Calendar (.ics)
                       </button>
@@ -934,7 +970,7 @@ export default function KaruraExperience() {
                         href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(resReceipt.whatsappText)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#1C1917] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2] hover:bg-[#A34828]"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#1C1917] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2] transition-all hover:bg-[#A34828] active:scale-[0.98]"
                       >
                         WhatsApp Desk <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -942,14 +978,31 @@ export default function KaruraExperience() {
 
                     <button
                       type="button"
-                      onClick={() => setResReceipt(null)}
+                      onClick={() => { setResReceipt(null); setResStep(1); }}
                       className="text-xs underline underline-offset-4 text-[#57534E] hover:text-[#1C1917] cursor-pointer"
                     >
                       Make another reservation
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleReservationSubmit} className="space-y-4">
+                  <form
+                    onSubmit={handleReservationSubmit}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && resStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                        e.preventDefault();
+                        advanceResStep();
+                      }
+                    }}
+                    onInvalidCapture={(e) => {
+                      if (resStep === 2 && resStep1Ref.current?.contains(e.target as Node)) {
+                        e.preventDefault();
+                        const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                        setResStep(1);
+                        setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+                      }
+                    }}
+                    className="space-y-4"
+                  >
                     <div className="flex items-baseline justify-between border-b border-hairline pb-4">
                       <div>
                         <p className="font-mono text-[13px] text-[#A34828] font-medium">
@@ -963,8 +1016,8 @@ export default function KaruraExperience() {
                         Step {resStep} of 2
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden bg-[#E7DFD3]" role="progressbar" aria-valuenow={resStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
-                      <div className="h-full bg-[#A34828] transition-all duration-300" style={{ width: resStep === 1 ? "40%" : "82%" }} />
+                    <div className="h-1.5 w-full overflow-hidden bg-[#E7DFD3]" role="progressbar" aria-valuenow={resStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${resStep} of 2`}>
+                      <div className="h-full bg-[#A34828] transition-all duration-300" style={{ width: resStep === 1 ? "35%" : "80%" }} />
                     </div>
 
                     {resError && (
@@ -973,7 +1026,7 @@ export default function KaruraExperience() {
                       </div>
                     )}
 
-                    <div className={resStep === 1 ? "space-y-4" : "hidden"}>
+                    <div ref={resStep1Ref} className={resStep === 1 ? "space-y-4" : "hidden"}>
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
                         <span className="flex items-center gap-1 font-mono text-[13px] text-[#57534E] font-medium">
@@ -1040,7 +1093,7 @@ export default function KaruraExperience() {
 
                     <button
                       type="button"
-                      onClick={() => setResStep(2)}
+                      onClick={advanceResStep}
                       data-step-next
                       className="mt-2 min-h-[48px] w-full bg-[#1C1917] py-3.5 text-[14px] font-semibold text-[#FAF7F2] hover:bg-[#A34828] active:scale-[0.98] transition-all cursor-pointer"
                     >
