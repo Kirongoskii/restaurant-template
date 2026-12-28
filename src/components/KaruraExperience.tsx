@@ -34,6 +34,7 @@ import {
 import type { OrderItemPayload, SeatingZone } from "@/lib/supabase";
 import type { ConciergeAction } from "@/app/api/concierge/route";
 import OrderBagDrawer from "@/components/OrderBagDrawer";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import AiConcierge from "@/components/AiConcierge";
 import EditorialReveal from "@/components/EditorialReveal";
 
@@ -110,6 +111,7 @@ export default function KaruraExperience() {
   const [guestEmail, setGuestEmail] = useState("");
   const [occasion, setOccasion] = useState("");
   const [resNotes, setResNotes] = useState("");
+  const [resStep, setResStep] = useState<1 | 2>(1);
   const [resSubmitting, setResSubmitting] = useState(false);
   const [resError, setResError] = useState<string | null>(null);
   const [resReceipt, setResReceipt] = useState<{
@@ -957,9 +959,12 @@ export default function KaruraExperience() {
                           {selectedZone}
                         </h3>
                       </div>
-                      <span className="border border-[#A34828]/30 bg-[#A34828]/8 px-2.5 py-1 font-mono text-[13px] text-[#A34828] font-medium">
-                        Live Sync
+                      <span className="font-mono text-[12px] text-[#57534E] font-medium">
+                        Step {resStep} of 2
                       </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden bg-[#E7DFD3]" role="progressbar" aria-valuenow={resStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
+                      <div className="h-full bg-[#A34828] transition-all duration-300" style={{ width: resStep === 1 ? "40%" : "82%" }} />
                     </div>
 
                     {resError && (
@@ -968,6 +973,7 @@ export default function KaruraExperience() {
                       </div>
                     )}
 
+                    <div className={resStep === 1 ? "space-y-4" : "hidden"}>
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
                         <span className="flex items-center gap-1 font-mono text-[13px] text-[#57534E] font-medium">
@@ -1032,6 +1038,16 @@ export default function KaruraExperience() {
                       </label>
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={() => setResStep(2)}
+                      data-step-next
+                      className="mt-2 min-h-[48px] w-full bg-[#1C1917] py-3.5 text-[14px] font-semibold text-[#FAF7F2] hover:bg-[#A34828] active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                      Continue to guest details →
+                    </button>
+                    </div>
+                    <div className={resStep === 2 ? "space-y-4" : "hidden"}>
                     <div className="grid grid-cols-2 gap-3">
                       <label className="block">
                         <span className="font-mono text-[13px] text-[#57534E] font-medium">
@@ -1090,15 +1106,25 @@ export default function KaruraExperience() {
                       </label>
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={resSubmitting}
-                      className="mt-2 w-full bg-[#1C1917] py-3.5 text-[13px] font-semibold text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 transition-colors cursor-pointer"
-                    >
-                      {resSubmitting
-                        ? "Confirming Table…"
-                        : `Confirm ${selectedZone} Table`}
-                    </button>
+                    <div className="mt-2 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setResStep(1)}
+                        className="min-h-[48px] border border-hairline px-4 text-[13.5px] font-medium text-[#1C1917] hover:border-[#1C1917] cursor-pointer"
+                      >
+                        ← Back
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={resSubmitting}
+                        className="min-h-[48px] flex-1 bg-[#1C1917] py-3.5 text-[14px] font-semibold text-[#FAF7F2] hover:bg-[#A34828] disabled:opacity-50 active:scale-[0.98] transition-all cursor-pointer"
+                      >
+                        {resSubmitting
+                          ? "Confirming Table…"
+                          : `Confirm ${selectedZone} Table`}
+                      </button>
+                    </div>
+                    </div>
                   </form>
                 )}
               </div>
@@ -1444,6 +1470,7 @@ export default function KaruraExperience() {
         onClearBag={() => setBag([])}
       />
 
+      <MobileStickyCta hidden={bagOpen || conciergeOpen || mobileNavOpen} />
       <AiConcierge
         open={conciergeOpen}
         onOpenChange={setConciergeOpen}
