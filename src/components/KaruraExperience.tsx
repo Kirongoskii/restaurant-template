@@ -100,6 +100,7 @@ export default function KaruraExperience() {
   const [bagOpen, setBagOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [activeMoodIdx, setActiveMoodIdx] = useState<number>(0);
 
   // Reservation state (synced live with Hero Strip & 3D maquette)
   const [selectedZone, setSelectedZone] = useState<SeatingZone>("Garden Terrace");
@@ -425,26 +426,20 @@ export default function KaruraExperience() {
             className="h-full w-full object-cover object-center animate-hero-kenburns"
           />
           {/* Rich editorial vignette & scrim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/28 to-[#14110F]/92" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#14110F]/78 via-[#14110F]/24 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09]/76 via-[#0E0B09]/36 to-[#0E0B09]/95" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0B09]/82 via-[#0E0B09]/32 to-transparent" />
         </div>
 
         {/* Hero Main Editorial Copy */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-24 pb-6 sm:px-6 sm:pt-28 lg:px-8 lg:pb-8">
-          <div className="grid items-end gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8 animate-editorial">
-              <p className="mb-3 font-mono text-[14px] text-[#E8C59B]">Open daily on Karen Road, Nairobi, 08:00 – 22:30</p>
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-28 pb-8 sm:px-6 sm:pt-32 lg:px-8 lg:pb-10">
+          <div className="max-w-5xl animate-editorial">
+            <p className="mb-4 font-mono text-[13.5px] font-medium text-[#E8B886]">
+              Karen Road, Nairobi · Open daily 08:00 – 22:30
+            </p>
 
-              <h1 className="font-serif text-[clamp(2.65rem,5.6vw,5.25rem)] font-normal leading-[0.96] tracking-[-0.02em] text-[#F6F0E6] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-                Wood-fire cooking and Nyeri coffee in a Karen garden.
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4 lg:pb-1.5 animate-editorial-delay-1">
-              <p className="max-w-sm text-sm leading-relaxed text-[#F6F0E6]/82 sm:text-[15px]">
-                Seasonal Kenyan produce cooked over acacia embers, and freshly roasted Nyeri coffee. Book a table or order takeaway.
-              </p>
-            </div>
+            <h1 className="font-serif text-[clamp(3.2rem,7.2vw,6.6rem)] font-normal leading-[0.92] tracking-[-0.028em] text-[#FAF5EC] drop-shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+              Wood-fire cooking and Nyeri coffee in a Karen garden.
+            </h1>
           </div>
 
           {/* Integrated Bottom Hero Booking Strip */}
@@ -513,6 +508,75 @@ export default function KaruraExperience() {
         </div>
       </section>
 
+      
+      {/* TYPOGRAPHY-LED DINING MOOD SELECTOR */}
+      <section className="border-y border-[#F6F0E6]/10 bg-[#0F0C0A] py-20 text-[#FAF5EC] sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-6 font-mono text-[13px] text-[#E8B886]">How would you like to dine?</p>
+          {(() => {
+            const moods = [
+              {
+                word: "HEARTH",
+                zone: "Main Dining Room" as const,
+                caption: "Front-row seats beside the open acacia-wood grill. Watch Rift Valley cuts and Lamu seafood finish over live embers.",
+                meta: "Lunch & Dinner · 12 seats",
+              },
+              {
+                word: "GARDEN",
+                zone: "Garden Terrace" as const,
+                caption: "Sunlit cedar tables beneath indigenous Karen canopies. Ideal for long lunches, Nyeri pour-overs, and slow weekends.",
+                meta: "All-day service · 08:00 – 21:30",
+              },
+              {
+                word: "CELLAR",
+                zone: "Private Chef's Table" as const,
+                caption: "A candlelit private room for 8 to 16 guests with a bespoke tasting menu and paired Old & New World bottles.",
+                meta: "Private dining · By reservation",
+              },
+            ];
+            const activeMood = moods[activeMoodIdx] ?? moods[0];
+            return (
+              <div className="grid items-end gap-10 lg:grid-cols-12">
+                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Dining atmosphere">
+                  {moods.map((m, idx) => {
+                    const isSel = idx === activeMoodIdx;
+                    return (
+                      <button
+                        key={m.word}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSel}
+                        onClick={() => setActiveMoodIdx(idx)}
+                        className={
+                          "cursor-pointer text-left font-serif text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.94] tracking-[-0.03em] transition-colors duration-200 " +
+                          (isSel ? "text-[#D96B43]" : "text-[#FAF5EC]/20 hover:text-[#FAF5EC]/60")
+                        }
+                      >
+                        {m.word}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="border-t border-[#F6F0E6]/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+                  <p className="text-[19px] leading-relaxed text-[#FAF5EC]/90">{activeMood.caption}</p>
+                  <p className="mt-4 font-mono text-[13px] text-[#E8B886]">{activeMood.meta}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedZone(activeMood.zone);
+                      document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="mt-7 inline-flex cursor-pointer items-center gap-2 bg-[#D96B43] px-7 py-3.5 text-[14px] font-semibold text-[#0F0C0A] transition-colors hover:bg-[#E87B52]"
+                  >
+                    Reserve {activeMood.word.toLowerCase()} seating
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      </section>
+
       {/* CHAPTER 01: DARK WOOD-FIRE & SIGNATURE DISHES EDITORIAL SPREAD */}
       <section
         id="hearth"
@@ -547,9 +611,7 @@ export default function KaruraExperience() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/85 via-[#14110F]/15 to-transparent" />
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#14110F]/72 via-[#14110F]/25 to-transparent" />
-                    <span className="absolute top-5 right-5 border border-[#F6F0E6]/22 bg-[#14110F]/75 px-3 py-1 font-mono text-[13px] text-[#E8C59B] backdrop-blur-xs font-medium">
-                      Chef&apos;s Signature
-                    </span>
+                    
 
                     {/* Quick Add Overlay */}
                     <div className="absolute right-5 bottom-5">
