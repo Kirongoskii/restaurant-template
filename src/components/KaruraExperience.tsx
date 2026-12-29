@@ -508,75 +508,6 @@ export default function KaruraExperience() {
         </div>
       </section>
 
-      
-      {/* TYPOGRAPHY-LED DINING MOOD SELECTOR */}
-      <section className="border-y border-[#F6F0E6]/10 bg-[#0F0C0A] py-20 text-[#FAF5EC] sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-6 font-mono text-[13px] text-[#E8B886]">How would you like to dine?</p>
-          {(() => {
-            const moods = [
-              {
-                word: "HEARTH",
-                zone: "Main Dining Room" as const,
-                caption: "Front-row seats beside the open acacia-wood grill. Watch Rift Valley cuts and Lamu seafood finish over live embers.",
-                meta: "Lunch & Dinner · 12 seats",
-              },
-              {
-                word: "GARDEN",
-                zone: "Garden Terrace" as const,
-                caption: "Sunlit cedar tables beneath indigenous Karen canopies. Ideal for long lunches, Nyeri pour-overs, and slow weekends.",
-                meta: "All-day service · 08:00 – 21:30",
-              },
-              {
-                word: "CELLAR",
-                zone: "Private Chef's Table" as const,
-                caption: "A candlelit private room for 8 to 16 guests with a bespoke tasting menu and paired Old & New World bottles.",
-                meta: "Private dining · By reservation",
-              },
-            ];
-            const activeMood = moods[activeMoodIdx] ?? moods[0];
-            return (
-              <div className="grid items-end gap-10 lg:grid-cols-12">
-                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Dining atmosphere">
-                  {moods.map((m, idx) => {
-                    const isSel = idx === activeMoodIdx;
-                    return (
-                      <button
-                        key={m.word}
-                        type="button"
-                        role="tab"
-                        aria-selected={isSel}
-                        onClick={() => setActiveMoodIdx(idx)}
-                        className={
-                          "cursor-pointer text-left font-serif text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.94] tracking-[-0.03em] transition-colors duration-200 " +
-                          (isSel ? "text-[#D96B43]" : "text-[#FAF5EC]/20 hover:text-[#FAF5EC]/60")
-                        }
-                      >
-                        {m.word}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="border-t border-[#F6F0E6]/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-                  <p className="text-[19px] leading-relaxed text-[#FAF5EC]/90">{activeMood.caption}</p>
-                  <p className="mt-4 font-mono text-[13px] text-[#E8B886]">{activeMood.meta}</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedZone(activeMood.zone);
-                      document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="mt-7 inline-flex cursor-pointer items-center gap-2 bg-[#D96B43] px-7 py-3.5 text-[14px] font-semibold text-[#0F0C0A] transition-colors hover:bg-[#E87B52]"
-                  >
-                    Reserve {activeMood.word.toLowerCase()} seating
-                  </button>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      </section>
-
       {/* CHAPTER 01: DARK WOOD-FIRE & SIGNATURE DISHES EDITORIAL SPREAD */}
       <section
         id="hearth"
@@ -747,66 +678,32 @@ export default function KaruraExperience() {
               })}
             </div>
           </div>
-
-          {/* Provenance Architectural Pillars */}
-          <div className="mt-14 grid gap-6 border-t border-[#F6F0E6]/12 pt-10 sm:grid-cols-3">
-            <div className="flex items-start gap-4">
-              <Flame className="mt-0.5 h-5 w-5 shrink-0 text-[#D4724E]" />
-              <div>
-                <p className="font-serif text-xl text-[#F6F0E6]">Live Acacia Hearth</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
-                  Seasoned Kenyan acacia hardwood coals fired daily for slow-smoked cuts and charred garden vegetables.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <Utensils className="mt-0.5 h-5 w-5 shrink-0 text-[#C9A16B]" />
-              <div>
-                <p className="font-serif text-xl text-[#F6F0E6]">Karen &amp; Coast Provenance</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
-                  Heirloom greens from Karen growers, Rift Valley highland lamb, and line-caught seafood from Lamu.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <Coffee className="mt-0.5 h-5 w-5 shrink-0 text-[#D4724E]" />
-              <div>
-                <p className="font-serif text-xl text-[#F6F0E6]">Single-Origin Nyeri AA</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#F6F0E6]/65">
-                  High-altitude washed Kenyan lots roasted weekly and brewed to order for morning bakery and dessert service.
-                </p>
-              </div>
-            </div>
-          </div>
+        
         </div>
       </section>
 
-      {/* CHAPTER 02: THE PRINTED-MENU EDITORIAL SPREAD (WARM LINEN) */}
-      <section id="menu" className="bg-[#FAF7F2] py-20 text-[#1C1917] sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* CHAPTER 02: THE PRINTED MENU CARD (WARM PARCHMENT) */}
+      <section id="menu" className="bg-[#F2ECE1] py-20 text-[#1C1917] sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="border border-[#1C1917]/18 bg-[#FBF8F2] p-6 shadow-[0_24px_60px_-32px_rgba(28,25,23,0.28)] sm:p-10 lg:p-14">
           <EditorialReveal>
-            <div className="flex flex-col justify-between gap-6 border-b border-[#1C1917]/15 pb-8 lg:flex-row lg:items-end">
-              <div>
-                <h2 className="font-serif text-4xl font-normal leading-[1.04] tracking-tight text-[#1C1917] sm:text-6xl">
-                  Our menu and coffee bar
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setConciergeOpen(true)}
-                  className="inline-flex items-center gap-2 border border-[#1C1917]/20 bg-[#F1EAE0] px-4 py-2.5 text-[13px] font-medium text-[#1C1917] hover:border-[#A34828] hover:text-[#A34828] transition-colors cursor-pointer"
-                >
-                  Ask about pairings
-                </button>
+            <div className="flex flex-col items-center border-b-2 border-[#1C1917] pb-8 text-center">
+              <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-[#86381D]">
+                Karura Table · Karen Road · Daily Kitchen &amp; Coffee Bar
+              </p>
+              <h2 className="mt-3 font-serif text-4xl font-normal leading-[0.98] tracking-[-0.02em] text-[#1C1917] sm:text-6xl">
+                The Printed Menu
+              </h2>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[13px] text-[#57534E]">
+                <span>08:00 – 22:30 Daily</span>
+                <span aria-hidden="true">·</span>
                 <button
                   type="button"
                   onClick={() => setBagOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#1C1917] px-4 py-2.5 text-[13px] font-medium text-[#FAF7F2] hover:bg-[#A34828] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 font-mono font-semibold text-[#1C1917] underline underline-offset-4 hover:text-[#A34828] transition-colors cursor-pointer"
                 >
-                  <ShoppingBag className="h-3.5 w-3.5 text-[#E8C59B]" />
-                  Bag ({bagCount}) · {formatKsh(bagSubtotal)}
+                  <ShoppingBag className="h-3.5 w-3.5 text-[#A34828]" />
+                  Takeaway bag ({bagCount}) · {formatKsh(bagSubtotal)}
                 </button>
               </div>
             </div>
@@ -951,6 +848,7 @@ export default function KaruraExperience() {
                 </div>
               );
             })}
+          </div>
           </div>
         </div>
       </section>
