@@ -683,176 +683,111 @@ export default function KaruraExperience() {
       </section>
 
       {/* CHAPTER 02: THE PRINTED MENU CARD (WARM PARCHMENT) */}
-      <section id="menu" className="bg-[#F2ECE1] py-20 text-[#1C1917] sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="border border-[#1C1917]/18 bg-[#FBF8F2] p-6 shadow-[0_24px_60px_-32px_rgba(28,25,23,0.28)] sm:p-10 lg:p-14">
-          <EditorialReveal>
-            <div className="flex flex-col items-center border-b-2 border-[#1C1917] pb-8 text-center">
-              <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-[#86381D]">
-                Karura Table · Karen Road · Daily Kitchen &amp; Coffee Bar
+      <section id="menu" className="relative overflow-hidden bg-[#130E0A] py-20 text-[#FAF6F0] sm:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(245,130,32,0.18),transparent_72%)]" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#F58220]">
+                Karura Table · Wood-Fire Menu
               </p>
-              <h2 className="mt-3 font-serif text-4xl font-normal leading-[0.98] tracking-[-0.02em] text-[#1C1917] sm:text-6xl">
-                The Printed Menu
+              <h2 className="mt-2 font-sans text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+                Order Fresh From <span className="text-[#F58220]">The Hearth</span>
               </h2>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[13px] text-[#57534E]">
-                <span>08:00 – 22:30 Daily</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => setBagOpen(true)}
-                  className="inline-flex items-center gap-2 font-mono font-semibold text-[#1C1917] underline underline-offset-4 hover:text-[#A34828] transition-colors cursor-pointer"
-                >
-                  <ShoppingBag className="h-3.5 w-3.5 text-[#A34828]" />
-                  Takeaway bag ({bagCount}) · {formatKsh(bagSubtotal)}
-                </button>
-              </div>
             </div>
-          </EditorialReveal>
-
-          {/* Editorial Category Tabs & Dietary Filter */}
-          <div className="mt-7 flex flex-col justify-between gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-center">
-            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-              {MENU_CATEGORIES.map((cat) => {
-                const active = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    className={[
-                      "relative px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer",
-                      active
-                        ? "bg-[#1C1917] text-[#FAF7F2]"
-                        : "text-[#57534E] hover:bg-[#F1EAE0] hover:text-[#1C1917]",
-                    ].join(" ")}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[13px] text-[#78716C] font-medium">
-                Filter:
-              </span>
-              {(["All", "Signature", "GF", "V"] as const).map((tag) => {
-                const active = dietaryFilter === tag;
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setDietaryFilter(tag)}
-                    className={[
-                      "border px-2.5 py-1 font-mono text-[13px] transition-colors cursor-pointer font-medium",
-                      active
-                        ? "border-[#A34828] bg-[#A34828] text-[#FAF7F2]"
-                        : "border-hairline bg-[#FAF7F2] text-[#57534E] hover:border-[#1C1917]",
-                    ].join(" ")}
-                  >
-                    {tag === "All" ? "All" : tag === "GF" ? "Gluten-Free" : tag === "V" ? "Vegetarian" : "Chef's Pick"}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/table/1"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-[13px] font-medium text-white no-underline backdrop-blur-md transition-colors hover:border-[#F58220]"
+              >
+                Open Table Ordering →
+              </Link>
+              <button
+                type="button"
+                onClick={() => setBagOpen(true)}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#F58220] px-4 text-[13px] font-semibold text-[#16100C] shadow-[0_8px_22px_-6px_rgba(245,130,32,0.55)] cursor-pointer"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                Bag ({bagCount}) · {formatKsh(bagSubtotal)}
+              </button>
             </div>
           </div>
 
-          {/* Bespoke 2-Column Printed Menu Ledger */}
-          <div className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2">
+          {/* Rounded Category Chips */}
+          <div className="mt-7 flex flex-wrap items-center gap-2">
+            {MENU_CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={"rounded-full border px-4 py-2 text-[13px] font-medium transition-all cursor-pointer " + (active ? "border-[#F58220] bg-[#F58220] text-[#16100C] font-semibold shadow-[0_6px_18px_-4px_rgba(245,130,32,0.5)]" : "border-white/[0.12] bg-white/[0.05] text-white/75 hover:border-white/30 hover:text-white")}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Dark Glass Dish Cards with Round Orange Add Button */}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredMenu.map((item) => {
               const qty = getItemQty(item.id);
-              const isSig = item.tags.includes("Signature");
+              const imgSrc = item.image || (item.category === "Coastal & Starters" ? "/images/dish-coastal.webp" : item.category === "Coffee & Bakery" ? "/images/dish-coffee.webp" : "/images/dish-woodfire.webp");
               return (
-                <div
+                <article
                   key={item.id}
-                  className={[
-                    "group relative flex flex-col justify-between border-b border-[#1C1917]/12 bg-[#FAF7F2] py-5 transition-all duration-200 hover:bg-[#F4EDE3]/65 sm:px-4",
-                    isSig ? "bg-[#F6F0E6]/70 px-4" : "px-2",
-                  ].join(" ")}
+                  className="flex flex-col overflow-hidden rounded-[22px] border border-white/[0.1] bg-white/[0.05] p-4 backdrop-blur-xl transition-colors hover:border-[#F58220]/45"
                 >
-                  <div>
-                    <div className="flex items-baseline gap-3">
-                      <h3 className="font-serif text-2xl font-medium text-[#1C1917] leading-snug">
-                        {item.name}
-                      </h3>
-                      <span className="hidden flex-1 border-b border-dotted border-[#1C1917]/25 sm:block" />
-                      <span className="ml-auto shrink-0 font-mono text-sm font-semibold tabular-nums text-[#1C1917]">
-                        {formatKsh(item.priceKsh)}
+                  <div className="relative overflow-hidden rounded-[16px]">
+                    <img src={imgSrc} alt={item.name} className="aspect-[16/10] w-full object-cover" />
+                    {item.tags.includes("Signature") && (
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-[#16100C]/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FFB36B] backdrop-blur-md">
+                        Signature
                       </span>
-                    </div>
-
-                    <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                      {item.description}
-                    </p>
-
-                    {item.pairing && (
-                      <p className="mt-2 font-serif text-sm text-[#86381D]">
-                        {item.pairing}
-                      </p>
                     )}
                   </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[13px] text-[#78716C] font-medium">
-                        {item.category}
-                      </span>
-                      {item.tags.map((t) => (
-                        <span
-                          key={t}
-                          className={[
-                            "px-1.5 py-0.5 font-mono text-[13px] font-medium ",
-                            t === "Signature"
-                              ? "bg-[#A34828]/12 text-[#A34828]"
-                              : "bg-[#1C1917]/6 text-[#57534E]",
-                          ].join(" ")}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
+                  <h3 className="mt-3.5 font-sans text-[17px] font-semibold leading-snug text-white">
+                    {item.name}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/60">
+                    {item.description}
+                  </p>
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                    <span className="font-sans text-[15px] font-semibold text-white">
+                      {formatKsh(item.priceKsh)}
+                    </span>
                     {qty === 0 ? (
                       <button
                         type="button"
+                        aria-label={"Add " + item.name + " to bag"}
                         onClick={() => {
                           addToBag(item);
-                          flashToast(`Added ${item.name} to bag`);
+                          flashToast("Added " + item.name + " to bag");
                         }}
-                        className="inline-flex items-center gap-1.5 border border-[#1C1917]/25 bg-[#FAF7F2] px-3 py-1.5 text-[13px] font-medium text-[#1C1917] hover:border-[#A34828] hover:bg-[#A34828] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F58220] text-[#16100C] shadow-[0_6px_16px_-4px_rgba(245,130,32,0.6)] transition-transform active:scale-95 cursor-pointer"
                       >
-                        <Plus className="h-3 w-3" /> Add
+                        <Plus className="h-4 w-4" strokeWidth={2.5} />
                       </button>
                     ) : (
-                      <div className="inline-flex items-center border border-[#1C1917] bg-[#1C1917] text-[#FAF7F2]">
-                        <button
-                          type="button"
-                          onClick={() => updateBagQty(item.id, -1)}
-                          aria-label={`Decrease quantity of ${item.name}`}
-                          className="px-2.5 py-1.5 hover:text-[#E8C59B] cursor-pointer"
-                        >
-                          <Minus className="h-3 w-3" />
+                      <div className="inline-flex items-center gap-1 rounded-xl bg-[#F58220] px-2 py-1 text-[#16100C]">
+                        <button type="button" onClick={() => updateBagQty(item.id, -1)} aria-label={"Decrease quantity of " + item.name} className="p-0.5 cursor-pointer">
+                          <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="px-2 font-mono text-xs">{qty}</span>
-                        <button
-                          type="button"
-                          onClick={() => updateBagQty(item.id, 1)}
-                          aria-label={`Increase quantity of ${item.name}`}
-                          className="px-2.5 py-1.5 hover:text-[#E8C59B] cursor-pointer"
-                        >
-                          <Plus className="h-3 w-3" />
+                        <span className="min-w-[18px] text-center text-[12.5px] font-bold">{qty}</span>
+                        <button type="button" onClick={() => updateBagQty(item.id, 1)} aria-label={"Increase quantity of " + item.name} className="p-0.5 cursor-pointer">
+                          <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     )}
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
-          </div>
         </div>
       </section>
-
       {/* CHAPTER 03: 3D ARCHITECTURAL DINING ROOM & RESERVATIONS EXHIBITION (DEEP BOTANICAL CHARCOAL) */}
       <section
         id="reserve"
